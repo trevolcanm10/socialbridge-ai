@@ -31,7 +31,7 @@ GoRouter createRouter(Session session) {
       path: '/inclusion',
       label: 'Inclusion',
       icon: Icons.accessibility_new,
-      screen: const InclusionScreen(),
+      screen: InclusionScreen(session: session),
     ),
   ];
   return GoRouter(
@@ -52,6 +52,20 @@ GoRouter createRouter(Session session) {
         ),
       ShellRoute(
         routes: [
+          for (final view in InclusionView.values)
+            GoRoute(
+              path: '/inclusion/${view.name}',
+              pageBuilder: (_, state) => NoTransitionPage(
+                key: ValueKey(state.uri.toString()),
+                child: InclusionScreen(
+                  session: session,
+                  view: view,
+                  params: state.extra is Map
+                      ? Map<String, String>.from(state.extra as Map)
+                      : const {},
+                ),
+              ),
+            ),
           for (final tab in tabs)
             GoRoute(
               path: tab.path,
@@ -62,24 +76,29 @@ GoRouter createRouter(Session session) {
         ],
         builder: (context, state, child) {
           final index = tabs.indexWhere(
-            (tab) => tab.path == state.matchedLocation,
+            (tab) =>
+                tab.path == state.matchedLocation ||
+                (tab.path == "/inclusion" &&
+                    state.uri.path.startsWith("/inclusion/")),
           );
           void select(int i) => context.go(tabs[i].path);
           final wide = MediaQuery.sizeOf(context).width > 600;
           return Scaffold(
-            appBar: AppBar(
-              title: Text(
-                session.email ?? 'Demo',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              actions: [
-                TextButton.icon(
-                  onPressed: () => session.logout(),
-                  icon: const Icon(Icons.logout),
-                  label: const Text('Log out'),
-                ),
-              ],
-            ),
+            appBar: tabs[index].path == '/inclusion'
+                ? null
+                : AppBar(
+                    title: Text(
+                      session.email ?? 'Demo',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    actions: [
+                      TextButton.icon(
+                        onPressed: () => session.logout(),
+                        icon: const Icon(Icons.logout),
+                        label: const Text('Log out'),
+                      ),
+                    ],
+                  ),
             bottomNavigationBar: wide
                 ? null
                 : NavigationBar(

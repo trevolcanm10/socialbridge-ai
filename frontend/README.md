@@ -40,5 +40,10 @@ Serve build/web over HTTP(S). Check Tab, Shift+Tab and Enter, zoom to 200%,
 and verify status announcements with a screen reader. Tests cover the
 health response, navigation, touch targets, labels and contrast.
 
-The four signed-in screens are previews. This app is not a medical diagnostic tool.
+[Inclusion](../docs/inclusion.md) loads the catalog and saves barrier selections
+through FastAPI. Select **View recommendations** to persist changes, including
+an empty selection. Support requests are private drafts and are never sent.
+A new demo cannot recover drafts from an earlier demo.
+
+Wellbeing and Planner are previews. This app is not a medical diagnostic tool.
 See [Lavender Focus](../docs/design-system.md) for design and font details.

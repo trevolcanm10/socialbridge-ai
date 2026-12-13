@@ -35,7 +35,7 @@ class _TodayScreenState extends State<TodayScreen> {
       const Preview(
         title: 'Participation support',
         message:
-            'Options for removing barriers and requesting adjustments privately are coming soon.',
+            'Explore barriers, find alternatives and draft private support requests.',
         icon: Icons.accessibility_new,
         color: AppColors.inclusion,
         path: '/inclusion',

@@ -14,4 +14,6 @@ async def validation_error(request: Request, exc: RequestValidationError):
     # Missing fields can cause the entire credentials payload to appear in errors.
     if request.url.path.startswith("/api/v1/identity/"):
         return JSONResponse(status_code=422, content={"detail": "Invalid identity request"})
+    if request.url.path.startswith("/api/v1/inclusion/"):
+        return JSONResponse(status_code=422, content={"detail": "Invalid inclusion request"})
     return await request_validation_exception_handler(request, exc)

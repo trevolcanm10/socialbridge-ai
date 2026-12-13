@@ -43,6 +43,10 @@ void main() {
               200,
             );
           }
+          if (request.url.path.startsWith('/api/v1/inclusion/')) {
+            expect(request.headers['Authorization'], 'Bearer demo');
+            return http.Response('[]', 200);
+          }
           expect(request.url.path, '/api/v1/health');
           if (calls++ == 0) throw http.ClientException('Offline');
           return http.Response('{"status":"ok"}', 200);
@@ -70,7 +74,11 @@ void main() {
       for (final label in ['Wellbeing', 'Planner', 'Inclusion', 'Today']) {
         await tester.tap(find.text(label).first);
         await tester.pumpAndSettle();
-        expect(find.text(label), findsNWidgets(2));
+        if (label == 'Inclusion') {
+          expect(find.text('Inclusion support'), findsOneWidget);
+        } else {
+          expect(find.text(label), findsNWidgets(2));
+        }
         expect(tester.takeException(), isNull);
       }
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

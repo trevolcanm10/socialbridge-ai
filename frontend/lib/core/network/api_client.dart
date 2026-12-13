@@ -86,10 +86,56 @@ class APIClient {
     }
   }
 
+  Future<Object?> authenticated(
+    String path,
+    String token, {
+    String method = 'GET',
+    Map<String, Object>? body,
+  }) async {
+    final request = http.Request(
+      method,
+      Uri.parse(_baseUrl).resolve('/api/v1/$path'),
+    );
+    request.headers['Authorization'] = 'Bearer $token';
+    if (body != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.bodyBytes = utf8.encode(jsonEncode(body));
+    }
+    try {
+      final response = await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(timeout);
+      if (response.statusCode == 204) return null;
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw ApiError(response.statusCode);
+      }
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on TimeoutException {
+      throw const ApiError(0);
+    } on http.ClientException {
+      throw const ApiError(0);
+    } on FormatException {
+      throw const ApiError(502);
+    }
+  }
+
   void close() => _client.close();
 }
 
 class IdentityError implements Exception {
   const IdentityError(this.message);
   final String message;
+}
+
+class ApiError implements Exception {
+  const ApiError(this.status);
+  final int status;
+  String get message => switch (status) {
+    401 => 'Session expired. Please sign in again.',
+    404 => 'This item is no longer available.',
+    422 => 'Check your selection and message.',
+    0 => 'Check your connection and try again.',
+    _ => 'Unable to complete your request. Please try again.',
+  };
 }

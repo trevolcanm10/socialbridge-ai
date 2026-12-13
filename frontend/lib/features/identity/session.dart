@@ -53,6 +53,29 @@ class Session extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<Object?> request(
+    String path, {
+    String method = 'GET',
+    Map<String, Object>? body,
+  }) async {
+    checkExpiry();
+    final token = _token;
+    if (token == null) throw const ApiError(401);
+    try {
+      final result = await client.authenticated(
+        path,
+        token,
+        method: method,
+        body: body,
+      );
+      if (_token != token) throw const ApiError(401);
+      return result;
+    } on ApiError catch (error) {
+      if (error.status == 401 && _token == token) logout(expiredSession: true);
+      rethrow;
+    }
+  }
+
   void checkExpiry() {
     if (signedIn && !DateTime.now().isBefore(_deadline!)) {
       logout(expiredSession: true);
@@ -71,6 +94,7 @@ class Session extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    _token = null;
     super.dispose();
   }
 }

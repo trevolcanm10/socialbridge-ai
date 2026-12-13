@@ -1,0 +1,344 @@
+[
+  {
+    "id": "physical-architectural",
+    "name": "Physical and Architectural",
+    "barriers": [
+      {
+        "id": "mobility-access",
+        "name": "Mobility Access",
+        "description": "Physical campus environments that limit movement for students with motor disabilities, including stairs, narrow doorways, and lack of ramps.",
+        "alternatives": [
+          {
+            "id": "ramps-elevators",
+            "name": "Ramps and Elevators",
+            "description": "Installation of ramps and elevators at all building entrances and key vertical circulation points."
+          },
+          {
+            "id": "accessible-routes",
+            "name": "Accessible Routes",
+            "description": "Clear, marked pathways with proper width, surface conditions, and tactile guidance for navigation."
+          }
+        ]
+      },
+      {
+        "id": "classroom-setup",
+        "name": "Classroom Setup",
+        "description": "Fixed seating arrangements and desk configurations that prevent students with varied physical needs from participating comfortably.",
+        "alternatives": [
+          {
+            "id": "flexible-seating",
+            "name": "Flexible Seating",
+            "description": "Reconfigurable desks and chairs that accommodate different body types and mobility aids."
+          },
+          {
+            "id": "front-row-seating",
+            "name": "Priority Front-Row Seating",
+            "description": "Guaranteed front-row or adjustable seating positions for students with mobility or visual considerations."
+          }
+        ]
+      },
+      {
+        "id": "restroom-access",
+        "name": "Restroom Accessibility",
+        "description": "Restrooms that do not meet accessibility standards, with narrow stalls, high fixtures, or lack of grab bars.",
+        "alternatives": [
+          {
+            "id": "universal-restrooms",
+            "name": "Universal Restrooms",
+            "description": "Single-stall restrooms designed for all genders and mobility needs, with space for assistive devices."
+          },
+          {
+            "id": "maintenance-priority",
+            "name": "Maintenance Priority",
+            "description": "Ensured timely repair of accessibility features in existing restrooms with quick-response protocols."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "digital-accessibility",
+    "name": "Digital Accessibility",
+    "barriers": [
+      {
+        "id": "screen-reader-compatibility",
+        "name": "Screen Reader Compatibility",
+        "description": "Learning management systems and digital resources that are not compatible with screen readers, blocking access to course content.",
+        "alternatives": [
+          {
+            "id": "wcag-compliant-lms",
+            "name": "WCAG-Compliant LMS",
+            "description": "Learning management systems conforming to WCAG 2.2 AA standards, tested with popular screen readers."
+          },
+          {
+            "id": "alternative-formats",
+            "name": "Alternative Formats",
+            "description": "Provision of HTML, text, and PDF/UA versions of all digital materials as fallback."
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "name": "Low Color Contrast",
+        "description": "Digital content and interfaces with insufficient color contrast (below 4.5:1), affecting students with low vision or color blindness.",
+        "alternatives": [
+          {
+            "id": "contrast-optimization",
+            "name": "Contrast Optimization",
+            "description": "Redesign of color palettes and text sizes to meet minimum 4.5:1 contrast ratio for AA compliance."
+          },
+          {
+            "id": "style-switcher",
+            "name": "User-Controlled Style Switcher",
+            "description": "Built-in tool allowing students to adjust colors, contrast, and font sizes per personal need."
+          }
+        ]
+      },
+      {
+        "id": "captions-transcripts",
+        "name": "Missing Captions and Transcripts",
+        "description": "Video lectures and audio content without captions or transcripts, excluding deaf and hard-of-hearing students.",
+        "alternatives": [
+          {
+            "id": "automated-captions",
+            "name": "Automated Captions with Review",
+            "description": "Platform-provided captioning with manual review and correction of technical terms and names."
+          },
+          {
+            "id": "prepared-transcripts",
+            "name": "Prepared Text Transcripts",
+            "description": "Full text transcripts prepared in advance for all video and audio course content."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "attitudinal-stigma",
+    "name": "Attitudinal and Stigma",
+    "barriers": [
+      {
+        "id": "faculty-prejudice",
+        "name": "Faculty Prejudice",
+        "description": "Instructors holding low expectations or making assumptions about student capability based on visible or disclosed disability.",
+        "alternatives": [
+          {
+            "id": "disability-training",
+            "name": "Mandatory Disability Training",
+            "description": "Compulsory professional development for all faculty on inclusive teaching practices and disability awareness."
+          },
+          {
+            "id": "peer-mentoring",
+            "name": "Peer Mentoring Program",
+            "description": "Structured program pairing students with and without disabilities for mutual academic support."
+          }
+        ]
+      },
+      {
+        "id": "social-exclusion",
+        "name": "Social Exclusion",
+        "description": "Student groups or campus culture that inadvertently exclude students with disabilities from extracurricular or social opportunities.",
+        "alternatives": [
+          {
+            "id": "inclusive-clubs",
+            "name": "Inclusive Clubs and Organizations",
+            "description": "Student organizations adopting universal design principles and actively welcoming diverse participants."
+          },
+          {
+            "id": "awareness-campaigns",
+            "name": "Campus-Wide Awareness Campaigns",
+            "description": "Ongoing initiatives to educate the community on disability inclusion and dismantle stereotypes."
+          }
+        ]
+      },
+      {
+        "id": "language-assumptions",
+        "name": "Language Assumptions",
+        "description": "Staff or peers assuming cognitive limitations based on disability, resulting in reduced academic challenges or stripped autonomy.",
+        "alternatives": [
+          {
+            "id": "capacity-assessment",
+            "name": "Capacity-Based Assessment",
+            "description": "Academic evaluations based on actual student performance and potential, without assumptions about disability."
+          },
+          {
+            "id": "self-advocacy-resources",
+            "name": "Self-Advocacy Resources",
+            "description": "Guides and workshops helping students articulate their needs and negotiate accommodations confidently."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "systemic-procedural",
+    "name": "Systemic and Procedural",
+    "barriers": [
+      {
+        "id": "bureaucratic-complexity",
+        "name": "Bureaucratic Complexity",
+        "description": "Accommodation request processes with excessive documentation, multiple approval layers, and opaque timelines.",
+        "alternatives": [
+          {
+            "id": "streamlined-process",
+            "name": "Streamlined Process",
+            "description": "Digital accommodation request system with clear steps, single-point coordination, and 14-day maximum response time."
+          },
+          {
+            "id": "proactive-outreach",
+            "name": "Proactive Outreach",
+            "description": "Institution-initiated check-ins at key academic moments rather than waiting for student-initiated requests."
+          }
+        ]
+      },
+      {
+        "id": "policy-inflexibility",
+        "name": "Policy Inflexibility",
+        "description": "Rigid course policies (attendance, late work, participation) that do not allow for disability-related modifications.",
+        "alternatives": [
+          {
+            "id": "flexible-policy-framework",
+            "name": "Flexible Policy Framework",
+            "description": "Department-wide guidelines allowing reasonable assignment extensions, attendance flexibility, and alternative assessment modes."
+          },
+          {
+            "id": "case-by-case-review",
+            "name": "Case-by-Case Review",
+            "description": "Transparent process for evaluating and approving policy exceptions based on individual need and course objectives."
+          }
+        ]
+      },
+      {
+        "id": "housing-access",
+        "name": "Housing Accessibility",
+        "description": "Residence halls with limited accessible rooms, insufficient adaptive features, or mandatory on-campus requirements without alternatives.",
+        "alternatives": [
+          {
+            "id": "accessible-housing-portal",
+            "name": "Accessible Housing Portal",
+            "description": "Online system allowing students to search, filter, and request accessible housing with real-time availability."
+          },
+          {
+            "id": "off-campus-partnerships",
+            "name": "Off-Campus Housing Partnerships",
+            "description": "Coordinated partnerships with nearby accessible housing options and transportation support."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "communication-barriers",
+    "name": "Communication Barriers",
+    "barriers": [
+      {
+        "id": "sensory-overload",
+        "name": "Sensory Overload",
+        "description": "Campus environments with uncontrolled auditory and visual stimuli (loudspeakers, bright signage, crowded spaces) that overwhelm neurodivergent students.",
+        "alternatives": [
+          {
+            "id": "quiet-zones",
+            "name": "Designated Quiet Zones",
+            "description": "Library areas, study rooms, and campus spots with reduced sensory input and clear signage."
+          },
+          {
+            "id": "sensory-kits",
+            "name": "Sensory Kits Loan Program",
+            "description": "Loanable kits with noise-canceling headphones, fidget tools, and sunglasses for student use."
+          }
+        ]
+      },
+      {
+        "id": "language-complexity",
+        "name": "Complex Academic Language",
+        "description": "Course materials, instructions, and policies written in overly technical or academic jargon without plain-language summaries.",
+        "alternatives": [
+          {
+            "id": "plain-language-summaries",
+            "name": "Plain-Language Summaries",
+            "description": "Mandatory plain-language summaries of all syllabus points, due dates, and key policies."
+          },
+          {
+            "id": "multilingual-support",
+            "name": "Multilingual Support",
+            "description": "Availability of key documents in multiple languages and simplified-language versions on request."
+          }
+        ]
+      },
+      {
+        "id": "announcement-channel",
+        "name": "Single Announcement Channel",
+        "description": "Important campus announcements delivered through one channel (e.g., email only), excluding students who monitor different platforms or have email access limitations.",
+        "alternatives": [
+          {
+            "id": "multi-channel-announcements",
+            "name": "Multi-Channel Announcements",
+            "description": "Critical information posted across LMS, campus app, digital signage, and printed postings with consistent timing."
+          },
+          {
+            "id": "accessibility-notifications",
+            "name": "Accessibility Notifications",
+            "description": "Opt-in system allowing students to choose preferred communication channels for academic updates."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-schedule",
+    "name": "Time and Schedule",
+    "barriers": [
+      {
+        "id": "fixed-schedule-rigidity",
+        "name": "Fixed Schedule Rigidity",
+        "description": "Courses and services with unchangeable schedules that do not account for other commitments, travel time, or changing energy needs.",
+        "alternatives": [
+          {
+            "id": "recorded-lectures",
+            "name": "Recorded Lectures",
+            "description": "All lecture sessions recorded and available asynchronously within 24 hours of delivery."
+          },
+          {
+            "id": "flexible-deadlines",
+            "name": "Flexible Deadlines",
+            "description": "Assignment due dates adjusted based on documented disability needs without penalty."
+          }
+        ]
+      },
+      {
+        "id": "back-to-back-classes",
+        "name": "Back-to-Back Classes",
+        "description": "Schedules with no break time between consecutive classes, leaving too little time for travel, rest, or preparation.",
+        "alternatives": [
+          {
+            "id": "schedule-buffer",
+            "name": "Required Schedule Buffer",
+            "description": "Minimum 15-minute breaks between classes built into official timetables, not optional."
+          },
+          {
+            "id": "late-arrival-policy",
+            "name": "Late-Arrival Policy",
+            "description": "Flexible late-arrival policy for students with disability-related transportation or pacing needs."
+          }
+        ]
+      },
+      {
+        "id": "exam-timing",
+        "name": "Exam Timing",
+        "description": "Standard-time exams that do not account for different working rhythms, breaks, or assistive technology setup.",
+        "alternatives": [
+          {
+            "id": "extended-exam-time",
+            "name": "Extended Exam Time",
+            "description": "Time-and-a-half or double-time exam accommodation with automated scheduling and proctor coordination."
+          },
+          {
+            "id": "separate-exam-room",
+            "name": "Separate Exam Room",
+            "description": "Quiet, distraction-reduced exam environment with assistive technology already configured."
+          }
+        ]
+      }
+    ]
+  }
+]
