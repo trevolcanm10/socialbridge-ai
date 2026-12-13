@@ -38,7 +38,7 @@ Flutter 3.41.7 with its pub lockfile and a digest-pinned Python 3.12 slim image.
 The runtime installs CPU XGBoost and the shared Planner and Wellbeing dependencies
 using [Linux constraints](constraints-linux-py312.txt). It contains both model
 files. Use only the authorized artifacts in the [ML audit](docs/ml-audit.md).
-The UBJ is tracked. Provision the trusted, ignored
+The UBJ and the Planner joblib are tracked.. Provision the trusted, ignored
 `modules/planner/artifacts/modelo_carga_academica.joblib` locally before building.
 Missing or mismatched artifacts fail the build. Do not publish this local image.
 
