@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'core/navigation/app_router.dart';
 import 'core/network/api_client.dart';
 import 'core/theme/theme.dart';
+import 'features/identity/session.dart';
 
 void main() => runApp(const SocialBridgeApp());
 
@@ -15,11 +16,21 @@ class SocialBridgeApp extends StatefulWidget {
 
 class _SocialBridgeAppState extends State<SocialBridgeApp> {
   late final client = widget.client ?? APIClient();
-  late final router = createRouter(client);
+  late final session = Session(client);
+  late final router = createRouter(session);
+  late final AppLifecycleListener lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    lifecycle = AppLifecycleListener(onResume: session.checkExpiry);
+  }
 
   @override
   void dispose() {
+    lifecycle.dispose();
     router.dispose();
+    session.dispose();
     if (widget.client == null) client.close();
     super.dispose();
   }

@@ -29,6 +29,20 @@ void main() {
       var calls = 0;
       final client = APIClient(
         client: MockClient((request) async {
+          if (request.url.path.endsWith('/demo')) {
+            expect(request.body, isEmpty);
+            return http.Response(
+              '{"access_token":"demo","token_type":"bearer","expires_in":1800}',
+              200,
+            );
+          }
+          if (request.url.path.endsWith('/me')) {
+            expect(request.headers['Authorization'], 'Bearer demo');
+            return http.Response(
+              '{"id":"demo-id","email":null,"is_demo":true}',
+              200,
+            );
+          }
           expect(request.url.path, '/api/v1/health');
           if (calls++ == 0) throw http.ClientException('Offline');
           return http.Response('{"status":"ok"}', 200);
@@ -37,6 +51,10 @@ void main() {
       addTearDown(client.close);
       await tester.pumpWidget(SocialBridgeApp(client: client));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Explore demo space'));
+      await tester.tap(find.text('Explore demo space'));
+      await tester.pumpAndSettle();
+      expect(find.text('Demo'), findsOneWidget);
       expect(
         find.byType(width > 600 ? NavigationRail : NavigationBar),
         findsOneWidget,
@@ -58,6 +76,9 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await tester.tap(find.text('Log out'));
+      await tester.pumpAndSettle();
+      expect(find.text('Explore demo space'), findsOneWidget);
     });
   }
 }

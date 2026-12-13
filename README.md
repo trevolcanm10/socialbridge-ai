@@ -35,6 +35,17 @@
 
 See [Android and Web setup](frontend/README.md) for development and verification.
 
+## Identity
+
+See the [Identity API contract](docs/identity.md) for registration, login,
+isolated demos and the current profile. Configure JWT_SECRET before starting
+the server to enable Identity. For local PowerShell sessions, run this after
+activating the virtual environment and before starting Uvicorn.
+
+~~~powershell
+$env:JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))"
+~~~
+
 ## Backend setup
 
 Run from the repository root with Python 3.11+ in PowerShell.

@@ -4,15 +4,16 @@ import '../../features/today/screen.dart';
 import '../../features/wellbeing/screen.dart';
 import '../../features/planner/screen.dart';
 import '../../features/inclusion/screen.dart';
-import '../network/api_client.dart';
+import '../../features/identity/session.dart';
+import '../../features/identity/screen.dart';
 
-GoRouter createRouter(APIClient client) {
+GoRouter createRouter(Session session) {
   final tabs = [
     (
       path: '/',
       label: 'Today',
       icon: Icons.today,
-      screen: TodayScreen(client: client),
+      screen: TodayScreen(client: session.client),
     ),
     (
       path: '/wellbeing',
@@ -34,7 +35,21 @@ GoRouter createRouter(APIClient client) {
     ),
   ];
   return GoRouter(
+    refreshListenable: session,
+    redirect: (_, state) {
+      final public = AuthPage.values.any((page) => page.path == state.uri.path);
+      if (session.signedIn) return public ? '/' : null;
+      return public ? null : '/welcome';
+    },
     routes: [
+      for (final page in AuthPage.values)
+        GoRoute(
+          path: page.path,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: IdentityScreen(page: page, session: session),
+          ),
+        ),
       ShellRoute(
         routes: [
           for (final tab in tabs)
@@ -52,6 +67,19 @@ GoRouter createRouter(APIClient client) {
           void select(int i) => context.go(tabs[i].path);
           final wide = MediaQuery.sizeOf(context).width > 600;
           return Scaffold(
+            appBar: AppBar(
+              title: Text(
+                session.email ?? 'Demo',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              actions: [
+                TextButton.icon(
+                  onPressed: () => session.logout(),
+                  icon: const Icon(Icons.logout),
+                  label: const Text('Log out'),
+                ),
+              ],
+            ),
             bottomNavigationBar: wide
                 ? null
                 : NavigationBar(

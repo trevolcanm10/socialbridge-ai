@@ -1,7 +1,10 @@
 # SocialBridge AI frontend
 
 Flutter 3.41.7 / Dart 3.11.5. Run FastAPI on port 8000 using the root README.
-In another terminal, from this directory run:
+Configure JWT_SECRET on the backend as described in the [Identity guide](../docs/identity.md).
+Use synthetic credentials or choose demo access. After registration, Flutter
+signs in automatically and verifies the profile. Reloading or logging out
+clears the in-memory session. In another terminal, from this directory run:
 
 ~~~powershell
 flutter pub get
@@ -37,5 +40,5 @@ Serve build/web over HTTP(S). Check Tab, Shift+Tab and Enter, zoom to 200%,
 and verify status announcements with a screen reader. Tests cover the
 health response, navigation, touch targets, labels and contrast.
 
-The four screens are previews. This app is not a medical diagnostic tool.
+The four signed-in screens are previews. This app is not a medical diagnostic tool.
 See [Lavender Focus](../docs/design-system.md) for design and font details.

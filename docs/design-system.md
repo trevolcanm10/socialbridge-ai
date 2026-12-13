@@ -58,5 +58,9 @@ and no page transitions. Test with keyboard and screen readers.
 
 ## Integration
 
-Only the health endpoint is connected. See the [frontend guide](../frontend/README.md)
+Welcome, Sign in and Create account use /welcome, /sign-in and /create-account.
+Private routes require a verified [Identity profile](identity.md). Registration
+is followed by login. Both login and demo call /me before opening Today.
+The JWT stays in memory. Expiry, reload and local logout end the session.
+Today also checks the health endpoint. See the [frontend guide](../frontend/README.md)
 for local setup, API configuration and verification commands.
