@@ -74,7 +74,9 @@ void main() {
       for (final label in ['Wellbeing', 'Planner', 'Inclusion', 'Today']) {
         await tester.tap(find.text(label).first);
         await tester.pumpAndSettle();
-        if (label == 'Inclusion') {
+        if (label == 'Wellbeing') {
+          expect(find.text('Your wellbeing space'), findsOneWidget);
+        } else if (label == 'Inclusion') {
           expect(find.text('Inclusion support'), findsOneWidget);
         } else {
           expect(find.text(label), findsNWidgets(2));

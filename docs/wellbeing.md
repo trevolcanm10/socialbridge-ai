@@ -183,10 +183,17 @@ percentages, diagnoses or causal effects. Gemini cannot change these results.
 See [the audit](ml-audit.md) for hashes, provenance and limitations.
 Keep `WELLBEING_ML_ENABLED=false` for normal operation until authorization
 and training provenance are verified. In an approved synthetic test environment,
-use Python 3.12 and provision the audited file separately at
-`modules/wellbeing/artifacts/xgboost_risk.ubj`. Install the optional packages
-with `python -m pip install -r requirements-ml.txt` alongside the development
-dependencies, then run `python -m pip check`.
+use Python 3.12 and the bundled `modules/wellbeing/artifacts/xgboost_risk.ubj`.
+The adapter verifies the SHA-256 recorded in the audit before loading the model.
+To reproduce the Windows x64 verification from the repository root in PowerShell,
+use a clean environment with the resolved dependency versions.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install --only-binary=:all: -c constraints-win-py312.txt -r requirements-dev.txt -r requirements-ml.txt
+.\.venv\Scripts\python -m pip check
+.\.venv\Scripts\python -c "from modules.wellbeing.inference import load_model; load_model()"
+```
 
 For a parity check, set `WELLBEING_REFERENCE_DIR` to a trusted, isolated
 directory containing only the two reference sources listed in the audit,

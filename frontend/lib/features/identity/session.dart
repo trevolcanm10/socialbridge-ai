@@ -57,6 +57,7 @@ class Session extends ChangeNotifier {
     String path, {
     String method = 'GET',
     Map<String, Object>? body,
+    Duration? requestTimeout,
   }) async {
     checkExpiry();
     final token = _token;
@@ -67,6 +68,7 @@ class Session extends ChangeNotifier {
         token,
         method: method,
         body: body,
+        requestTimeout: requestTimeout,
       );
       if (_token != token) throw const ApiError(401);
       return result;

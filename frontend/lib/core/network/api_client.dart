@@ -91,6 +91,7 @@ class APIClient {
     String token, {
     String method = 'GET',
     Map<String, Object>? body,
+    Duration? requestTimeout,
   }) async {
     final request = http.Request(
       method,
@@ -105,7 +106,7 @@ class APIClient {
       final response = await _client
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(timeout);
+          .timeout(requestTimeout ?? timeout);
       if (response.statusCode == 204) return null;
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiError(response.statusCode);
