@@ -3,7 +3,7 @@
 import json
 import os
 import time
-from typing import Literal
+from typing import Callable, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -67,7 +67,8 @@ class Report(BaseModel):
     suggestions: list[str]
 
 
-def generate(context: str, key: str, model: str, timeout: int) -> ActionPlan:
+def generate(context: str, key: str, model: str, timeout: int, *,
+             allow_attempt: Callable[[], bool]) -> ActionPlan:
     import httpx
     from google import genai
     from google.genai import errors, types
@@ -85,6 +86,8 @@ def generate(context: str, key: str, model: str, timeout: int) -> ActionPlan:
     )
     with genai.Client(api_key=key, vertexai=False, http_options=options) as client:
         for attempt in range(2):
+            if not allow_attempt():
+                raise RuntimeError("Provider budget exhausted")
             try:
                 reply = client.models.generate_content(model=model, contents=context, config=config)
                 break
@@ -105,7 +108,8 @@ def generate(context: str, key: str, model: str, timeout: int) -> ActionPlan:
     return ActionPlan.model_validate_json(parts[0].text)
 
 
-def report(indicators: dict[str, int | float], prediction: Prediction | None, *, synthetic: bool) -> Report:
+def report(indicators: dict[str, int | float], prediction: Prediction | None, *,
+           synthetic: bool, allow_attempt: Callable[[], bool]) -> Report:
     local_ids = ["plan", "pause"]
     if prediction and prediction.factors:
         # Reference existing factors only. No score, threshold or risk inference here.
@@ -133,7 +137,7 @@ def report(indicators: dict[str, int | float], prediction: Prediction | None, *,
             "prediction": prediction.model_dump(mode="json", exclude_none=True),
             "options": ACTIONS,
         }, allow_nan=False)
-        plan = generate(context, key, model, timeout)
+        plan = generate(context, key, model, timeout, allow_attempt=allow_attempt)
         return Report(source="gemini", suggestions=[ACTIONS[action] for action in plan.actions])
     except Exception:
         # Never log provider exceptions, credentials, prompts or response bodies.

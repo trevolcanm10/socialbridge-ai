@@ -4,9 +4,17 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from api.router import router
+from core.public_demo import HEADERS, ApiGuard, RateLimits
 
 app = FastAPI(title="SocialBridge AI")
+app.state.limits = RateLimits()
+app.add_middleware(ApiGuard)
 app.include_router(router)
+
+
+@app.exception_handler(Exception)
+async def server_error(request: Request, exc: Exception):
+    return JSONResponse({"detail": "Internal server error"}, status_code=500, headers=HEADERS)
 
 
 @app.exception_handler(RequestValidationError)

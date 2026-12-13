@@ -2,10 +2,11 @@ from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, field_serializer
 from sqlalchemy import select
 
+from core.public_demo import client_host
 from modules.identity.models import User
 from modules.identity.router import DB, current_user
 from modules.wellbeing.catalog import Answers, CATALOG, ITEMS, calculate
@@ -54,7 +55,7 @@ def catalog():
 
 
 @router.post("/assessments", status_code=201)
-def submit(data: Submission | SyntheticSubmission, db: DB, user: Owner) -> Receipt:
+def submit(data: Submission | SyntheticSubmission, db: DB, user: Owner, request: Request) -> Receipt:
     synthetic = isinstance(data, SyntheticSubmission)
     demo = user.is_demo
     if synthetic and not demo:
@@ -73,7 +74,10 @@ def submit(data: Submission | SyntheticSubmission, db: DB, user: Owner) -> Recei
     return Receipt(
         **result.model_dump(),
         prediction=prediction,
-        report=report(result.indicators, prediction, synthetic=synthetic),
+        report=report(
+            result.indicators, prediction, synthetic=synthetic,
+            allow_attempt=lambda: request.app.state.limits.retry_after("gemini", client_host(request)) == 0,
+        ),
         private_guidance=ITEMS["phq9"]["private_guidance"] if answers.phq9 > 0 else None,
     )
 

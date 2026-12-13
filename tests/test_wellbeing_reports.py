@@ -101,13 +101,29 @@ def test_sdk_retry_budget(transport, responses, attempts):
     calls, queue = transport
     queue.extend(responses)
     if VALID in responses:
-        plan = reports.generate("{}", secrets.token_hex(24), "gemini-test", 1500)
+        plan = reports.generate("{}", secrets.token_hex(24), "gemini-test", 1500, allow_attempt=lambda: True)
         assert plan.actions == ["focus", "routine"]
     else:
         from google.genai import errors
         with pytest.raises((errors.APIError, ValueError)):
-            reports.generate("{}", secrets.token_hex(24), "gemini-test", 1500)
+            reports.generate("{}", secrets.token_hex(24), "gemini-test", 1500, allow_attempt=lambda: True)
     assert len(calls) == attempts
+
+
+def test_gemini_budget_includes_retries(client, demo, transport, monkeypatch):
+    from modules.wellbeing.inference import Prediction
+
+    prediction = Prediction(class_0_probability=0.5, level="medium")
+    monkeypatch.setattr("modules.wellbeing.router.predict", lambda _: prediction)
+    client.app.state.limits.budgets["gemini"] = 1
+    calls, queue = transport
+    queue.extend([503, VALID])
+    for _ in range(2):
+        response = client.post(ROOT + "/assessments", headers=demo, json=SAMPLE)
+        assert response.status_code == 201
+        assert response.json()["report"]["source"] == "local"
+    assert len(calls) == 1
+    assert len(client.get(ROOT + "/history", headers=demo).json()) == 2
 
 
 def test_synthetic_report_with_real_model(client, demo, transport, monkeypatch, caplog):

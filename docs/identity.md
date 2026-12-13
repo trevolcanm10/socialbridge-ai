@@ -18,6 +18,37 @@ Use the same secret across workers. Rotating it invalidates previous tokens.
 Identity returns 503 for missing or invalid settings. Health and migrations
 remain available. Use HTTPS outside local development.
 
+## Public demo safeguards
+
+Apply `python -m alembic upgrade head` before starting the API. Use a single
+worker for these in-memory quotas. They reset on restart and are independent
+across replicas. For a multi-worker deployment enforce shared quotas at the
+gateway. Configure the server to trust forwarded addresses only from the
+actual reverse proxy. The application uses the ASGI client address directly.
+
+| Scope | Limit in a sliding 60-second window | When exhausted |
+|---|---:|---|
+| Login and registration combined per address | 12 attempts | 429 with Retry-After in seconds |
+| New demo sessions per address | 6 attempts | 429 with Retry-After in seconds |
+| Gemini per address | 6 outbound attempts | Local suggestions |
+| Gemini across the process | 30 outbound attempts | Local suggestions |
+
+Gemini retries consume the same budget. Assessment storage, prediction and
+private guidance remain independent. Do not repeat a successful POST to get
+another report. All API requests have a 32 KiB body limit, including streamed
+requests (413). API responses include no-store, nosniff, frame denial,
+no-referrer and disabled camera, microphone and geolocation permissions.
+
+Demo accounts store the token expiration as Unix seconds. For pre-migration
+demos the migration allows the maximum token lifetime (24 hours) from upgrade.
+Each new demo session removes up to 100 expired demo accounts after a five-minute
+grace period, including their selections, private requests, assessments and
+activities in the same transaction. Registered users and missing expiration
+values are excluded. Expiration still prevents JWT access during the grace period.
+If traffic stops, cleanup waits for the next demo. To run a batch independently,
+schedule `python -m modules.identity.cleanup` against the same database.
+Only the count is printed. This is logical deletion from the live database.
+
 ## Contract
 
 All paths below are relative to /api/v1/identity. Send JSON for credentials.
