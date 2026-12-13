@@ -16,4 +16,10 @@ async def validation_error(request: Request, exc: RequestValidationError):
         return JSONResponse(status_code=422, content={"detail": "Invalid identity request"})
     if request.url.path.startswith("/api/v1/inclusion/"):
         return JSONResponse(status_code=422, content={"detail": "Invalid inclusion request"})
+    if request.url.path.startswith("/api/v1/wellbeing/"):
+        return JSONResponse(
+            status_code=422,
+            content={"detail": "Invalid wellbeing request"},
+            headers={"Cache-Control": "no-store"},
+        )
     return await request_validation_exception_handler(request, exc)

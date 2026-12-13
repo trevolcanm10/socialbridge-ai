@@ -19,7 +19,7 @@ GoRouter createRouter(Session session) {
       path: '/wellbeing',
       label: 'Wellbeing',
       icon: Icons.favorite_outline,
-      screen: const WellbeingScreen(),
+      screen: WellbeingScreen(session: session),
     ),
     (
       path: '/planner',
@@ -84,7 +84,8 @@ GoRouter createRouter(Session session) {
           void select(int i) => context.go(tabs[i].path);
           final wide = MediaQuery.sizeOf(context).width > 600;
           return Scaffold(
-            appBar: tabs[index].path == '/inclusion'
+            appBar:
+                const {'/inclusion', '/wellbeing'}.contains(tabs[index].path)
                 ? null
                 : AppBar(
                     title: Text(

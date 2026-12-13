@@ -1,0 +1,568 @@
+{
+  "model": "wellbeing-assessment",
+  "version": "2.0.0",
+  "description": "29 response items produce 15 non-diagnostic indicators. Only the seven ordered XGBoost features are model inputs.",
+  "items": [
+    {
+      "id": "phq1",
+      "name": "Little interest or pleasure in doing things",
+      "description": "Feeling no interest or pleasure in activities usually enjoyed.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq2",
+      "name": "Feeling down, depressed, or hopeless",
+      "description": "Feeling sad, depressed, or hopeless.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq3",
+      "name": "Trouble falling or staying asleep, or sleeping too much",
+      "description": "Sleep disturbances including insomnia or hypersomnia.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq4",
+      "name": "Feeling tired or having little energy",
+      "description": "Feeling fatigued or having little energy.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq5",
+      "name": "Poor appetite or overeating",
+      "description": "Changes in appetite, either eating too little or too much.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq6",
+      "name": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+      "description": "Negative self-evaluation, feelings of failure.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq7",
+      "name": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "description": "Difficulty concentrating or focusing.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq8",
+      "name": "Moving or speaking slowly that other people have noticed, or being fidgety or restless",
+      "description": "Observable psychomotor changes.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "phq9",
+      "name": "Thoughts that you would be better off dead or of hurting yourself in some way",
+      "description": "Sensitive item about thoughts of death or self-harm.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      },
+      "private_guidance": "If you would like support, you can contact someone you trust or your campus counseling service. If you are in immediate danger, contact local emergency services."
+    },
+    {
+      "id": "gad1",
+      "name": "Feeling nervous, anxious, or on edge",
+      "description": "Feeling nervous, anxious, or on edge.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad2",
+      "name": "Not being able to stop or control worrying",
+      "description": "Unable to stop or control worrying.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad3",
+      "name": "Worrying too much about different things",
+      "description": "Excessive worrying about various things.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad4",
+      "name": "Trouble relaxing",
+      "description": "Difficulty relaxing.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad5",
+      "name": "Being so restless that it is hard to sit still",
+      "description": "Feeling restless and unable to sit still.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad6",
+      "name": "Becoming easily annoyed or irritable",
+      "description": "Easily annoyed or irritable.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "gad7",
+      "name": "Feeling afraid as if something awful might happen",
+      "description": "Feeling afraid as if something awful might happen.",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 3
+      }
+    },
+    {
+      "id": "ind1",
+      "name": "OnlineStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Stress related to online activities."
+    },
+    {
+      "id": "ind2",
+      "name": "FinancialStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Stress related to financial concerns."
+    },
+    {
+      "id": "ind3",
+      "name": "ExerciseFreq",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 7
+      },
+      "description": "Number of days of exercise per week."
+    },
+    {
+      "id": "ind4",
+      "name": "SocialActivity",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "description": "Level of participation in social activities."
+    },
+    {
+      "id": "ind5",
+      "name": "SleepHours",
+      "type": "integer",
+      "range": {
+        "min": 3,
+        "max": 10
+      },
+      "description": "Hours of sleep per night."
+    },
+    {
+      "id": "ind6",
+      "name": "GPA",
+      "type": "number",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "description": "Grade point average on a five-point scale."
+    },
+    {
+      "id": "ind7",
+      "name": "FamilySupport",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Perceived support from family."
+    },
+    {
+      "id": "ind8",
+      "name": "ScreenTime",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 12
+      },
+      "description": "Hours of screen time per day."
+    },
+    {
+      "id": "ind9",
+      "name": "AcademicStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Stress related to academic demands."
+    },
+    {
+      "id": "ind10",
+      "name": "DietQuality",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Self-rated diet quality."
+    },
+    {
+      "id": "ind11",
+      "name": "SelfEfficacy",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Confidence in completing tasks."
+    },
+    {
+      "id": "ind12",
+      "name": "PeerRelationship",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "description": "Self-rated quality of relationships with peers."
+    },
+    {
+      "id": "ind13",
+      "name": "SleepQuality",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "description": "Self-rated sleep quality."
+    }
+  ],
+  "indicators": [
+    {
+      "name": "PHQ9",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 27
+      },
+      "aggregation": "sum",
+      "item_ids": [
+        "phq1",
+        "phq2",
+        "phq3",
+        "phq4",
+        "phq5",
+        "phq6",
+        "phq7",
+        "phq8",
+        "phq9"
+      ]
+    },
+    {
+      "name": "GAD7",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 21
+      },
+      "aggregation": "sum",
+      "item_ids": [
+        "gad1",
+        "gad2",
+        "gad3",
+        "gad4",
+        "gad5",
+        "gad6",
+        "gad7"
+      ]
+    },
+    {
+      "name": "OnlineStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind1"
+      ]
+    },
+    {
+      "name": "FinancialStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind2"
+      ]
+    },
+    {
+      "name": "ExerciseFreq",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 7
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind3"
+      ]
+    },
+    {
+      "name": "SocialActivity",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind4"
+      ]
+    },
+    {
+      "name": "SleepHours",
+      "type": "integer",
+      "range": {
+        "min": 3,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind5"
+      ]
+    },
+    {
+      "name": "GPA",
+      "type": "number",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind6"
+      ]
+    },
+    {
+      "name": "FamilySupport",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind7"
+      ]
+    },
+    {
+      "name": "ScreenTime",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 12
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind8"
+      ]
+    },
+    {
+      "name": "AcademicStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind9"
+      ]
+    },
+    {
+      "name": "DietQuality",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind10"
+      ]
+    },
+    {
+      "name": "SelfEfficacy",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind11"
+      ]
+    },
+    {
+      "name": "PeerRelationship",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind12"
+      ]
+    },
+    {
+      "name": "SleepQuality",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 10
+      },
+      "aggregation": "direct",
+      "item_ids": [
+        "ind13"
+      ]
+    }
+  ],
+  "xgboost_features": [
+    {
+      "id": "xgb1",
+      "name": "PHQ9",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 27
+      }
+    },
+    {
+      "id": "xgb2",
+      "name": "GAD7",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 21
+      }
+    },
+    {
+      "id": "xgb3",
+      "name": "OnlineStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    {
+      "id": "xgb4",
+      "name": "FinancialStress",
+      "type": "integer",
+      "range": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    {
+      "id": "xgb5",
+      "name": "ExerciseFreq",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 7
+      }
+    },
+    {
+      "id": "xgb6",
+      "name": "SocialActivity",
+      "type": "integer",
+      "range": {
+        "min": 0,
+        "max": 10
+      }
+    },
+    {
+      "id": "xgb7",
+      "name": "SleepHours",
+      "type": "integer",
+      "range": {
+        "min": 3,
+        "max": 10
+      }
+    }
+  ],
+  "synthetic_data_policy": {
+    "note": "Use synthetic responses only for tests and demonstrations. Training data provenance must be verified separately.",
+    "phq9_item9_handling": "Show private guidance to the respondent. Do not persist the raw response, send automatic notifications or initiate referrals. Include the original 0 to 3 score in PHQ9."
+  },
+  "metadata": {
+    "created": "2026-01-01",
+    "training_data_provenance": "unverified",
+    "model_use": "Requires explicit authorization and verified provenance."
+  }
+}

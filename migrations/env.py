@@ -3,6 +3,7 @@ from alembic import context
 from core.database import Base, engine
 from modules.identity.models import User  # Register user metadata.
 from modules.inclusion.models import PrivateRequest, SelectedBarrier
+from modules.wellbeing.models import Assessment
 
 if context.is_offline_mode():
     context.configure(url=engine.url, target_metadata=Base.metadata, literal_binds=True)

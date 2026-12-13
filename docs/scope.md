@@ -16,16 +16,16 @@ Definir límites claros para el desarrollo de SocialBridge AI en AccessHack 2026
 ### Módulo Wellbeing
 - Cuestionarios PHQ-9 y GAD-7 (versión sintética/académica).
 - Cálculo de 15 indicadores de bienestar a partir de respuestas de cuestionarios.
-- Modelo XGBoost entrenado con datos sintéticos para demostración.
-- Explicabilidad SHAP para los principales factores de cada evaluación.
-- Integración opcional con Gemini API: **siempre con fallback** a lógica local si la clave no está disponible.
+- Modelo XGBoost: **solo entrenado con autorización explícita y datos de procedencia verificable**. No se usan datos reales de estudiantes/pacientes en el repositorio. Fallback a lógica estadística local si no hay modelo autorizado.
+- Explicabilidad SHAP para los principales factores de cada evaluación (solo si el modelo XGBoost está autorizado e integrado).
+- Integración opcional con Gemini API: **siempre con fallback** a lógica local si la clave no está disponible o el modelo XGBoost no está autorizado.
 - Historial sintético de evaluaciones (almacenado en SQLite).
 - **No:** diagnóstico clínico, puntuaciones reales de salud mental.
 
 ### Módulo Planner
 - Agenda académica básica (eventos, fechas límite).
-- Modelo de **regresión logística** que clasifica la carga semanal (ligera / moderada / intensa) basándose en eventos de agenda y indicadores de bienestar.
-- Sugerencias de priorización basadas en la clasificación.
+- Modelo de **regresión logística** que clasifica la carga semanal (ligera / moderada / intensa) **basándose exclusivamente en indicadores de la agenda académica** (eventos, fechas límite, compromisos). No depende de indicadores de bienestar ni de resultados XGBoost.
+- Sugerencias de priorización basadas en la clasificación de carga semanal.
 
 ### Módulo Inclusion
 - Catálogo de barreras (físicas, digitales, actitudinales).
@@ -34,22 +34,24 @@ Definir límites claros para el desarrollo de SocialBridge AI en AccessHack 2026
 - El módulo Inclusion es **independiente del predictor Wellbeing** — no depende del resultado de XGBoost o regresión logística para funcionar.
 
 ### Base de datos y migraciones
-- SQLite como base de datos principal (desarrollo y pruebas).
+- SQLite como base de datos principal (desarrollo, pruebas y **despliegue persistente**).
 - SQLAlchemy ORM definiendo modelos por módulo.
 - Alembic para versionado de migraciones.
 - **Versionado de `alembic.ini`** y todos los archivos de migración (`versions/`) — committeados al repositorio.
 - Ignorar `*.wal` y `*.shm` (archivos generados automáticamente por SQLite en runtime) en `.gitignore`.
 - `.env.example` **conservado** en el repositorio (para onboarding), pero **nunca** contiene valores reales.
 
-### Frontend Flutter Web
-- Interfaz accesible (WCAG 2.2 AA objetivo).
+### Frontend Mobile First
+- Interfaz accesible (WCAG 2.2 AA objetivo) en Flutter Web y Android.
+- Prioridad: diseño Mobile First — la experiencia en dispositivos móviles debe ser funcional y accesible antes que en escritorio.
 - Navegación por teclado, contraste ≥ 4.5:1, etiquetas semánticas.
-- Mismo conjunto de funcionalidades que el backend modular.
+- Mismo conjunto de funcionalidades que el backend modular, adaptado a formato móvil.
 
 ### Contenedor y despliegue
 - **Dockerfile** multi-stage para build ligero (stages: builder + runtime).
 - Imagen pública ligera (no se incluyen secretos, solo código y configuración por defecto).
 - **Despliegue público** (ej. Cloud Run, Render, Fly.io) está en alcance como objetivo de despliegue, **no** como configuración inicial — se documenta cómo construir la imagen pero no se configuran credenciales de proveedor.
+- SQLite database file persistente en el volumen del contenedor Docker.
 
 ### CI básico
 - **GitHub Actions** mínimo: `lint`, `test` (con datos sintéticos) y `build-docker-image`.
