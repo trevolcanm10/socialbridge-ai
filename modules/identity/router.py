@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from core.config import jwt_settings
 from core.database import get_db
+from modules.identity.cleanup import purge_expired
 from modules.identity.models import User
 
 router = APIRouter(prefix="/identity", tags=["Identity"])
@@ -55,6 +56,8 @@ def issue_token(user: User, config: tuple[str, int]) -> Token:
     now = int(datetime.now(timezone.utc).timestamp())
     lifetime = minutes * 60
     claims = {"sub": user.id, "iat": now, "exp": now + lifetime}
+    if user.is_demo:
+        user.demo_expires_at = claims["exp"]
     return Token(access_token=jwt.encode(claims, secret, algorithm="HS256"), expires_in=lifetime)
 
 
@@ -70,7 +73,7 @@ def current_user(db: DB, config: Settings, auth: Bearer) -> User:
             auth.credentials, config[0], algorithms=["HS256"],
             options={"require": ["sub", "iat", "exp"]},
         )
-    except (jwt.InvalidTokenError, TypeError, OverflowError):
+    except (jwt.InvalidTokenError, TypeError, OverflowError, ValueError):
         raise unauthorized() from None
     user = db.get(User, claims["sub"])
     if user is None:
@@ -113,8 +116,11 @@ def login(data: Credentials, db: DB, config: Settings) -> Token:
 def demo(db: DB, config: Settings) -> Token:
     user = User(is_demo=True)
     db.add(user)
+    db.flush()
+    token = issue_token(user, config)
+    purge_expired(db)
     db.commit()
-    return issue_token(user, config)
+    return token
 
 
 @router.get("/me", response_model=Profile)

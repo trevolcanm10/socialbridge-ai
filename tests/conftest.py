@@ -6,6 +6,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from core.database import Base, get_db
+from core.public_demo import RateLimits
 from main import app
 
 
@@ -27,6 +28,9 @@ def engine(tmp_path):
 
 @pytest.fixture
 def client(secret, engine):
+    previous_limits = app.state.limits
+    app.state.limits = RateLimits()
+
     def session():
         with Session(engine) as db:
             yield db
@@ -36,4 +40,5 @@ def client(secret, engine):
         with TestClient(app) as client:
             yield client
     finally:
+        app.state.limits = previous_limits
         app.dependency_overrides.pop(get_db)

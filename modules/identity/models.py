@@ -20,3 +20,4 @@ class User(Base):
     email: Mapped[str | None] = mapped_column(unique=True)
     password_hash: Mapped[str | None]
     is_demo: Mapped[bool] = mapped_column(default=False)
+    demo_expires_at: Mapped[int | None] = mapped_column(index=True)
