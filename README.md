@@ -31,6 +31,50 @@
 
 ---
 
+## Local Docker run
+
+Run from the repository root with Linux containers (AMD64). The build uses
+Flutter 3.41.7 with its pub lockfile and a digest-pinned Python 3.12 slim image.
+The runtime installs CPU XGBoost and the shared Planner and Wellbeing dependencies
+using [Linux constraints](constraints-linux-py312.txt). It contains both model
+files. Use only the authorized artifacts in the [ML audit](docs/ml-audit.md).
+The UBJ is tracked. Provision the trusted, ignored
+`modules/planner/artifacts/modelo_carga_academica.joblib` locally before building.
+Missing or mismatched artifacts fail the build. Do not publish this local image.
+
+Keep a private root `.env` with a random `JWT_SECRET` of at least 32 bytes.
+For a fresh installation use the keys from [.env.example](.env.example).
+Never pass secrets as build arguments. PowerShell or a POSIX shell:
+
+```sh
+docker build --platform linux/amd64 -t socialbridge:local .
+docker volume create socialbridge-data
+docker run -d --name socialbridge -p 127.0.0.1:8000:8000 --env-file .env -e DATABASE_URL=sqlite:////data/socialbridge.db -e GEMINI_ENABLED=false -v socialbridge-data:/data socialbridge:local
+docker inspect --format '{{.State.Health.Status}}' socialbridge
+docker logs socialbridge
+```
+
+Open [Flutter Web](http://127.0.0.1:8000/) and [API health](http://127.0.0.1:8000/api/v1/health).
+FastAPI serves both on the same origin. Client routes such as `/planner`
+serve the Flutter shell. Reloading clears the in-memory token and private
+routes require sign-in again. Unknown API paths and missing assets return 404.
+The container runs as UID/GID 10001, applies Alembic migrations before starting
+one Uvicorn worker and checks HTTP health every 15 seconds. Health checks
+verify API availability, not inference. See [demo limits](docs/identity.md#public-demo-safeguards).
+
+Use synthetic demo data only. To verify experimental Wellbeing locally,
+add `-e WELLBEING_ML_ENABLED=true` before the image name and submit a demo
+scenario. Check the prediction and three SHAP factors. Planner's weekly
+response should have `source=logistic_regression` and three probabilities.
+See [Wellbeing](docs/wellbeing.md) and [Planner](docs/planner.md).
+The example disables external Gemini calls regardless of the local file.
+
+Stop and remove the container with `docker stop socialbridge` and
+`docker rm socialbridge`. Repeat the run command with the same named
+volume to keep SQLite across container replacements. The explicit database
+URL overrides any local relative path in `.env`. Back up the volume before
+upgrading. A host bind mount must be writable by UID 10001.
+
 ## Flutter frontend
 
 See [Android and Web setup](frontend/README.md) for development and verification.
