@@ -1,7 +1,8 @@
-# Optional Wellbeing inference stack from docs/ml-audit.md (Python 3.12).
+# Optional shared Wellbeing and Planner inference stack (Python 3.12).
 numpy==2.0.0
 pandas==3.0.1
-scikit-learn==1.6.1
+scikit-learn==1.8.0
+joblib==1.5.3
 xgboost==3.3.0
 shap==0.50.0
 google-genai==2.14.0

@@ -26,7 +26,13 @@ Los dos archivos locales coinciden con los identificadores de blob Git de la tab
 
 Coincidieron 32 casos sintéticos, dos con los límites inferiores o superiores y 30 generados con semilla 20261213. Se compararon P(0) con tolerancia absoluta de 1e-7, nivel, nombres y orden de los tres factores, dirección y contribuciones con tolerancia absoluta de 1e-6. Los límites 0.35 y 0.70 se probaron también por separado. Si SHAP falla, se conserva la predicción con factores nulos. Si falla el modelo se conservan los indicadores y la orientación privada aplicable.
 
-La comparación no valida métricas predictivas, calibración, equidad, población objetivo ni el antiguo ensamble. No se entrenó ningún modelo. Del Joblib solo se leyeron bytes para verificar su identidad. Su carga y el conflicto de versiones de scikit-learn quedan pendientes para Planner.
+La comparación no valida métricas predictivas, calibración, equidad, población objetivo ni el antiguo ensamble. No se entrenó ningún modelo.
+
+### Integración local de Planner
+
+El [adaptador](../modules/planner/workload.py) comprobó el SHA-256 del Joblib local antes de deserializar esos mismos bytes. Se verificaron las diez columnas en orden y las clases internas ALTA, BAJA y MODERADA. El entorno compartido usa scikit-learn 1.8.0 y Joblib 1.5.3. Wellbeing conservó la paridad de probabilidad, nivel y SHAP en los 32 casos sintéticos con ese entorno. Las versiones externas de la tabla inferior son referencias históricas.
+
+La [API de Planner](planner.md) sigue la ventana del calendario original en hora de Lima, conserva las duraciones desconocidas y separa la regla local por horas de las probabilidades del modelo. El archivo Joblib permanece local y excluido de Git.
 
 ## Evidencia y límites de la revisión estática inicial
 
@@ -110,7 +116,7 @@ El comparador usa cortes de 5 y 10 actividades. La F1 mide la reproducción de e
 Fuentes de Python: [predicción](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/README.md#L1-L4) y [entrenamiento de agenda](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/academic-agenda/ml/README.md#L11-L31). Son versiones declaradas de los servicios. La versión de entrenamiento original del UBJ sigue pendiente. SocialBridge admite Python 3.11+ y su [entorno base](../requirements.txt) no fija bibliotecas ML.
 
 1. **Autorización y trazabilidad.** Exigir permisos, manifiesto y evidencia vinculada a cada archivo. Revisar cualquier cambio de hash. No incorporar los binarios a Git ni habilitar su carga sin aprobación.
-2. **Compatibilidad.** Los dos pines de scikit-learn no pueden coexistir en un entorno. Probar un conjunto único de versiones en un entorno desechable antes de modificar el monolito. Conservar el entorno exacto de exportación de Agenda y comprobar por separado si el adaptador UBJ funciona con él. Si no hay combinación validada, mantener desactivado el componente incompatible.
+2. **Compatibilidad.** Mantener las [versiones compartidas verificadas](../requirements-ml.txt) y repetir las pruebas de ambos modelos ante cambios del entorno.
 3. **Carga segura.** Joblib utiliza pickle y puede ejecutar código al cargar. Exigir origen confiable y verificar la huella antes de deserializar. Para UBJ usar el cargador nativo de XGBoost solo con archivos autorizados y verificables. Consultar [persistencia de scikit-learn](https://scikit-learn.org/stable/model_persistence.html) y [formatos de XGBoost](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html).
-4. **Adaptación local.** El [adaptador opcional de Wellbeing](../modules/wellbeing/inference.py) usa el orden auditado y devuelve el contrato descrito en [Wellbeing](wellbeing.md). Mantener Gemini independiente y sin transferencias de datos por defecto. En [Planner](../modules/planner/) falta el cálculo semanal por usuario. No usar Wellbeing ni XGBoost como entradas de agenda.
+4. **Adaptación local.** El [adaptador opcional de Wellbeing](../modules/wellbeing/inference.py) usa el orden auditado y devuelve el contrato descrito en [Wellbeing](wellbeing.md). Mantener Gemini independiente y sin transferencias de datos por defecto. [Planner](planner.md) calcula la carga semanal por usuario exclusivamente con datos de agenda.
 5. **Aceptación.** Solicitar casos sintéticos de referencia con resultados esperados del productor. Verificar nombres, orden, clases, límites, probabilidades y paridad de explicación. Para Planner validar agregación y aislamiento entre usuarios. Ante ausencia o fallo, conservar el cálculo local de [indicadores](wellbeing.md) y la agenda sin predicciones simuladas ni decisiones clínicas o institucionales. Inclusion sigue independiente según el [alcance](scope.md).
