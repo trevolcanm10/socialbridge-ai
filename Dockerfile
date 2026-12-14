@@ -3,7 +3,7 @@ FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1
 FROM base AS web
 RUN apt-get update && apt-get install -y --no-install-recommends git curl unzip xz-utils libglu1-mesa
 RUN git clone --depth 1 --branch 3.41.7 https://github.com/flutter/flutter.git /opt/flutter
-ENV PATH="/opt/flutter/bin:${PATH}" CI=true
+ENV PATH="/opt/flutter/bin:${PATH}" CI=true TAR_OPTIONS=--no-same-owner
 RUN flutter config --no-analytics && flutter precache --web
 WORKDIR /src
 COPY frontend/pubspec.yaml frontend/pubspec.lock ./
