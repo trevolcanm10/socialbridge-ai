@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'core/navigation/app_router.dart';
 import 'core/network/api_client.dart';
 import 'core/theme/theme.dart';
 import 'features/identity/session.dart';
 
-void main() => runApp(const SocialBridgeApp());
+void main() {
+  usePathUrlStrategy();
+  runApp(const SocialBridgeApp());
+}
 
 class SocialBridgeApp extends StatefulWidget {
   const SocialBridgeApp({super.key, this.client});

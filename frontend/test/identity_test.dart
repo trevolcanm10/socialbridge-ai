@@ -23,6 +23,10 @@ void main() {
             if (request.url.path == '/api/v1/health') {
               return http.Response('{"status":"ok"}', 200);
             }
+            if (request.url.path == '/api/v1/planner/weekly-load') {
+              expect(request.headers['Authorization'], 'Bearer test-token');
+              return http.Response('{}', 503);
+            }
             final action = request.url.pathSegments.last;
             expect(request.url.path, '/api/v1/identity/$action');
             calls.add(action);
@@ -75,7 +79,7 @@ void main() {
         await tap(action);
         expect(calls, [if (register) 'register', 'login', 'me']);
         if (register) {
-          expect(find.text('student@example.com'), findsOneWidget);
+          expect(find.text('student@example.com'), findsNothing);
           expect(find.text('Log out'), findsOneWidget);
           await tester.pump(const Duration(seconds: 6));
           await tester.pumpAndSettle();

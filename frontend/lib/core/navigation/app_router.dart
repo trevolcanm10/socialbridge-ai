@@ -13,7 +13,7 @@ GoRouter createRouter(Session session) {
       path: '/',
       label: 'Today',
       icon: Icons.today,
-      screen: TodayScreen(client: session.client),
+      screen: TodayScreen(session: session),
     ),
     (
       path: '/wellbeing',
@@ -25,7 +25,7 @@ GoRouter createRouter(Session session) {
       path: '/planner',
       label: 'Planner',
       icon: Icons.calendar_month_outlined,
-      screen: const PlannerScreen(),
+      screen: PlannerScreen(session: session),
     ),
     (
       path: '/inclusion',
@@ -84,22 +84,6 @@ GoRouter createRouter(Session session) {
           void select(int i) => context.go(tabs[i].path);
           final wide = MediaQuery.sizeOf(context).width > 600;
           return Scaffold(
-            appBar:
-                const {'/inclusion', '/wellbeing'}.contains(tabs[index].path)
-                ? null
-                : AppBar(
-                    title: Text(
-                      session.email ?? 'Demo',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    actions: [
-                      TextButton.icon(
-                        onPressed: () => session.logout(),
-                        icon: const Icon(Icons.logout),
-                        label: const Text('Log out'),
-                      ),
-                    ],
-                  ),
             bottomNavigationBar: wide
                 ? null
                 : NavigationBar(

@@ -6,8 +6,8 @@ const levels = ['light', 'moderate', 'intense'];
 String capitalize(String s) => s[0].toUpperCase() + s.substring(1);
 String dayKey(DateTime day) => day.toIso8601String().split('T').first;
 DateTime dateOnly(DateTime d) => DateTime.utc(d.year, d.month, d.day);
-DateTime limaToday() =>
-    dateOnly(DateTime.now().toUtc().subtract(const Duration(hours: 5)));
+DateTime limaNow() => DateTime.now().toUtc().subtract(const Duration(hours: 5));
+DateTime limaToday() => dateOnly(limaNow());
 DateTime monday(DateTime d) => d.subtract(Duration(days: d.weekday - 1));
 String hours(num n) =>
     '${n.toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), '')} hrs';

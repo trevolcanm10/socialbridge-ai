@@ -3,6 +3,7 @@ numpy==2.0.0
 pandas==3.0.1
 scikit-learn==1.8.0
 joblib==1.5.3
-xgboost==3.3.0
+xgboost-cpu==3.3.0; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.3.0; sys_platform != "linux" or platform_machine != "x86_64"
 shap==0.50.0
 google-genai==2.14.0

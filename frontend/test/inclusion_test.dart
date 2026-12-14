@@ -55,6 +55,7 @@ void main() {
             if (path.endsWith('/me')) {
               return response({'id': 'abc', 'email': null, 'is_demo': true});
             }
+            if (path.endsWith('/weekly-load')) return response({}, 503);
             expect(path, startsWith('/api/v1/inclusion/'));
             final body = req.body.isEmpty ? null : jsonDecode(req.body);
             switch ('${req.method} ${path.substring('/api/v1/inclusion/'.length)}') {

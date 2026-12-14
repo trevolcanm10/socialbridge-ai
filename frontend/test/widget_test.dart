@@ -43,6 +43,13 @@ void main() {
               200,
             );
           }
+          if (request.url.path.startsWith('/api/v1/planner/')) {
+            expect(request.headers['Authorization'], 'Bearer demo');
+            return http.Response(
+              '[]',
+              request.url.path.endsWith('/activities') ? 200 : 503,
+            );
+          }
           if (request.url.path.startsWith('/api/v1/inclusion/')) {
             expect(request.headers['Authorization'], 'Bearer demo');
             return http.Response('[]', 200);
@@ -72,10 +79,23 @@ void main() {
       await tester.pumpAndSettle();
       expect(FocusManager.instance.primaryFocus, isNotNull);
       for (final label in ['Wellbeing', 'Planner', 'Inclusion', 'Today']) {
-        await tester.tap(find.text(label).first);
+        await tester.tap(
+          find
+              .descendant(
+                of: find.byType(width > 600 ? NavigationRail : NavigationBar),
+                matching: find.text(label),
+              )
+              .first,
+        );
         await tester.pumpAndSettle();
         if (label == 'Wellbeing') {
           expect(find.text('Your wellbeing space'), findsOneWidget);
+        } else if (label == 'Planner') {
+          expect(find.text('Academic planner'), findsOneWidget);
+          expect(
+            find.text('Could not load weekly workload. Retry'),
+            findsOneWidget,
+          );
         } else if (label == 'Inclusion') {
           expect(find.text('Inclusion support'), findsOneWidget);
         } else {
