@@ -57,3 +57,4 @@ credentials.json
 modules/wellbeing/artifacts/*.ubj
 !modules/wellbeing/artifacts/xgboost_risk.ubj
 modules/planner/artifacts/*.joblib
+!modules/planner/artifacts/modelo_carga_academica.joblib

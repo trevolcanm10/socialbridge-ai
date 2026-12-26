@@ -8,10 +8,10 @@ Esta guía establece convenciones y restricciones para agentes de IA que trabaje
 
 ## Stack tecnológico
 - **Backend:** FastAPI (Python 3.11+)
-- **Frontend:** Flutter Web (Dart)
+- **Frontend:** Flutter Web & Android (Mobile First)
 - **Base de datos:** SQLite con SQLAlchemy ORM y Alembic para migraciones
-- **ML/AI:** XGBoost, SHAP, Gemini API (con fallback) para Wellbeing module
-- **Lenguaje:** Inglés en código, comentarios, UI y mensajes de error.
+- **ML/AI:** XGBoost sujeto a autorización con procedencia verificable; regresión logística basada exclusivamente en indicadores de agenda
+- **Lenguaje:** Código, comentarios, UI y mensajes de error en inglés. Reportes y comunicación con el usuario en español.
 
 ## Estructura del monolito modular
 ```
@@ -28,8 +28,8 @@ socialbridge-ai/
 │   └── scope.md
 ├── modules/
 │   ├── identity/    # Registro/acceso demo, perfiles básicos
-│   ├── wellbeing/   # PHQ-9, GAD-7, 15 indicadores, XGBoost, SHAP, Gemini, historial
-│   ├── planner/     # Agenda, regresión logística (carga semanal)
+│   ├── wellbeing/   # PHQ-9, GAD-7, 15 indicadores, XGBoost (autorizado), SHAP, Gemini
+│   ├── planner/     # Agenda, regresión logística (sobre indicadores de agenda)
 │   └── inclusion/   # Barreras, alternativas, solicitudes privadas
 ├── api/             # Enrutado FastAPI, dependencias compartidas
 ├── core/            # Configuración, seguridad mínima, utilidades
@@ -38,7 +38,7 @@ socialbridge-ai/
 ```
 
 ## Restricciones críticas
-1. **Idioma:** Todo el código, comentarios, strings de UI y mensajes de error deben estar en inglés.
+1. **Idioma:** Código, comentarios, UI y mensajes de error en inglés. Reportes y comunicación con usuario en español.
 2. **Accesibilidad:** Objetivo WCAG 2.2 AA. Componentes Flutter Web semánticos, contraste ≥ 4.5:1, navegación por teclado, etiquetas ARIA equivalentes en web.
 3. **Ética y seguridad:**
    - No es herramienta de diagnóstico médico. Se indica claramente en UI.
@@ -52,6 +52,7 @@ socialbridge-ai/
 ## Comandos de desarrollo (informativos, solo referencia)
 - `uvicorn main:app --reload` — iniciar FastAPI
 - `flutter run -d web` — servir frontend Web
+- `flutter run -d android` — servir frontend Android
 - `alembic revision --autogenerate` — generar nueva migración
 - `alembic upgrade head` — aplicar migraciones a SQLite
 - `pytest` — ejecutar pruebas (datos sintéticos)
@@ -61,6 +62,6 @@ socialbridge-ai/
 1. **Lee obligatoriamente** `docs/scope.md` antes de proponer cualquier cambio.
 2. Si una funcionalidad no está clara si está "in scope" o "out of scope", **pregunta** antes de implementar.
 3. No agregar nuevas dependencias sin justificación en el scope.
-4. Mantener idioma inglés en todo momento.
+4. Mantener idioma inglés en el código; español en la comunicación con el usuario.
 5. Si se necesita una clave API o secreto, solicitar variable de entorno en `.env` (no commitear).
 6. Todo cambio en la estructura de módulos o API debe ser compatible con los 4 módulos: Identity, Wellbeing, Planner, Inclusion.

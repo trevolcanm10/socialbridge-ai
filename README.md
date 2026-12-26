@@ -38,9 +38,9 @@ Flutter 3.41.7 with its pub lockfile and a digest-pinned Python 3.12 slim image.
 The runtime installs CPU XGBoost and the shared Planner and Wellbeing dependencies
 using [Linux constraints](constraints-linux-py312.txt). It contains both model
 files. Use only the authorized artifacts in the [ML audit](docs/ml-audit.md).
-The UBJ and the Planner joblib are tracked.. Provision the trusted, ignored
-`modules/planner/artifacts/modelo_carga_academica.joblib` locally before building.
-Missing or mismatched artifacts fail the build. Do not publish this local image.
+The UBJ and the Planner joblib are versioned in this repository and arrive
+with a clean clone. Missing or mismatched artifacts fail the build. Do not
+publish this local image.
 
 Keep a private root `.env` with a random `JWT_SECRET` of at least 32 bytes.
 For a fresh installation use the keys from [.env.example](.env.example).
@@ -103,6 +103,10 @@ python -m alembic upgrade head
 python -m pytest
 python -m uvicorn main:app --reload
 ~~~
+
+For optional local ML inference on Python 3.12, install `requirements-ml.txt` with
+`python -m pip install -r requirements-ml.txt`. See [Planner](docs/planner.md#local-setup)
+and [Wellbeing](docs/wellbeing.md).
 
 In another terminal, run `Invoke-RestMethod http://127.0.0.1:8000/api/v1/health`.
 The liveness endpoint returns HTTP 200 with `{"status":"ok"}` independently of database availability.

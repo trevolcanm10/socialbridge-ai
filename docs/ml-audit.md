@@ -4,6 +4,8 @@
 
 **Decisión actual.** Wellbeing dispone de inferencia local opcional, desactivada por defecto. Falta acreditar el origen de los datos de entrenamiento y la validez del modelo. La regresión logística queda reservada para Planner.
 
+**Autoría declarada (26 de diciembre de 2026).** El responsable del repositorio declara haber entrenado ambos modelos. Esta declaración no añade información verificable sobre los datos de entrenamiento, las métricas ni la licencia de redistribución.
+
 ## Actualización del 13 de diciembre de 2026 · verificación local
 
 Los dos archivos locales coinciden con los identificadores de blob Git de la tabla original. Los siguientes SHA-256 se calcularon localmente. No constituyen una firma del productor ni prueban el origen de los datos.
@@ -13,7 +15,7 @@ Los dos archivos locales coinciden con los identificadores de blob Git de la tab
 | `modules/wellbeing/artifacts/xgboost_risk.ubj` | `8ddc45656c07823b30cf183e770373f18e4c1450322383549c12d77a2a3f02c1` |
 | `modules/planner/artifacts/modelo_carga_academica.joblib` | `062d6d24f487d1d9cf8981acdf35c40ba4c61b83cf34675ac8d6140d0ccc9c14` |
 
-**Alcance de la publicación.** La cuenta propietaria de ambos repositorios solicitó expresamente incluir el UBJ de Wellbeing en SocialBridge AI. Se versiona el archivo sin modificaciones, con el mismo identificador de blob que la revisión fijada. Quedan fuera el Joblib de Planner y el código del predictor externo. La inclusión del UBJ en este proyecto no acredita una licencia general de redistribución, titularidad de los datos de entrenamiento ni autorización de uso en producción. La inferencia experimental se limita al modo demo y permanece desactivada por defecto.
+**Alcance de la publicación.** El responsable del repositorio declara haber entrenado ambos modelos y autoriza conservarlos versionados en SocialBridge AI. Se versionan sin modificaciones el UBJ de Wellbeing y el Joblib de Planner, con los mismos identificadores de blob que la revisión fijada; ambos llegan con una clonación limpia. El código del predictor externo queda fuera. La autoría declarada no acredita una licencia general de redistribución, titularidad de los datos de entrenamiento ni autorización de uso en producción. La inferencia experimental de Wellbeing se limita al modo demo y permanece desactivada por defecto.
 
 **Entorno verificado.** Windows, Python 3.12.3 y [dependencias opcionales](../requirements-ml.txt) con las cinco versiones de Wellbeing de la tabla de entorno. Las importaciones y `pip check` pasaron. La carga local confirmó siete nombres en orden, objetivo binario logístico y clases 0 y 1. El significado de la clase 0 proviene del predictor anterior. Falta corroborarlo con la documentación del entrenamiento.
 
@@ -30,9 +32,9 @@ La comparación no valida métricas predictivas, calibración, equidad, poblaci�
 
 ### Integración local de Planner
 
-El [adaptador](../modules/planner/workload.py) comprobó el SHA-256 del Joblib local antes de deserializar esos mismos bytes. Se verificaron las diez columnas en orden y las clases internas ALTA, BAJA y MODERADA. El entorno compartido usa scikit-learn 1.8.0 y Joblib 1.5.3. Wellbeing conservó la paridad de probabilidad, nivel y SHAP en los 32 casos sintéticos con ese entorno. Las versiones externas de la tabla inferior son referencias históricas.
+El [adaptador](../modules/planner/workload.py) comprobó el SHA-256 del Joblib versionado antes de deserializar esos mismos bytes. Se verificaron las diez columnas en orden y las clases internas ALTA, BAJA y MODERADA. El entorno compartido usa scikit-learn 1.8.0 y Joblib 1.5.3. Wellbeing conservó la paridad de probabilidad, nivel y SHAP en los 32 casos sintéticos con ese entorno. Las versiones externas de la tabla inferior son referencias históricas.
 
-La [API de Planner](planner.md) sigue la ventana del calendario original en hora de Lima, conserva las duraciones desconocidas y separa la regla local por horas de las probabilidades del modelo. El archivo Joblib permanece local y excluido de Git.
+La [API de Planner](planner.md) sigue la ventana del calendario original en hora de Lima, conserva las duraciones desconocidas y separa la regla local por horas de las probabilidades del modelo. El archivo Joblib está versionado en Git y su SHA-256 se verifica antes de deserializarlo.
 
 ## Evidencia y límites de la revisión estática inicial
 
@@ -115,7 +117,7 @@ El comparador usa cortes de 5 y 10 actividades. La F1 mide la reproducción de e
 
 Fuentes de Python: [predicción](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/README.md#L1-L4) y [entrenamiento de agenda](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/academic-agenda/ml/README.md#L11-L31). Son versiones declaradas de los servicios. La versión de entrenamiento original del UBJ sigue pendiente. SocialBridge admite Python 3.11+ y su [entorno base](../requirements.txt) no fija bibliotecas ML.
 
-1. **Autorización y trazabilidad.** Exigir permisos, manifiesto y evidencia vinculada a cada archivo. Revisar cualquier cambio de hash. No incorporar los binarios a Git ni habilitar su carga sin aprobación.
+1. **Autorización y trazabilidad.** Exigir permisos, manifiesto y evidencia vinculada a cada archivo. Revisar cualquier cambio de hash. Mantener versionados solo los dos binarios autorizados; no incorporar otros binarios ni habilitar su carga sin aprobación.
 2. **Compatibilidad.** Mantener las [versiones compartidas verificadas](../requirements-ml.txt) y repetir las pruebas de ambos modelos ante cambios del entorno.
 3. **Carga segura.** Joblib utiliza pickle y puede ejecutar código al cargar. Exigir origen confiable y verificar la huella antes de deserializar. Para UBJ usar el cargador nativo de XGBoost solo con archivos autorizados y verificables. Consultar [persistencia de scikit-learn](https://scikit-learn.org/stable/model_persistence.html) y [formatos de XGBoost](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html).
 4. **Adaptación local.** El [adaptador opcional de Wellbeing](../modules/wellbeing/inference.py) usa el orden auditado y devuelve el contrato descrito en [Wellbeing](wellbeing.md). Mantener Gemini independiente y sin transferencias de datos por defecto. [Planner](planner.md) calcula la carga semanal por usuario exclusivamente con datos de agenda.
