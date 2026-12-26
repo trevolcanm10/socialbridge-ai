@@ -73,13 +73,13 @@ defaults. Extra keys are rejected.
 
 ## Local setup
 
-Use Python 3.12. Install `python -m pip install -r requirements-dev.txt -r requirements-ml.txt`
+Run from `backend/`. Use Python 3.12. Install `python -m pip install -r requirements-dev.txt -r requirements-ml.txt`
 and run `python -m pip check`. On Windows use the [shared constraints](wellbeing.md#authorized-verification).
 Configure Identity, run `alembic upgrade head`, then `uvicorn main:app`.
 Run `python -m pytest tests/test_planner.py -q` with synthetic calendars.
 
 Use the trusted, authorized Joblib versioned at
-`modules/planner/artifacts/modelo_carga_academica.joblib` (included in a clean clone).
+`backend/modules/planner/artifacts/modelo_carga_academica.joblib` (included in a clean clone).
 The adapter hashes the exact bytes before deserialization and checks runtime,
 column order and classes. See [provenance and SHA-256](ml-audit.md).
 Joblib can execute code. A matching hash identifies the approved bytes but

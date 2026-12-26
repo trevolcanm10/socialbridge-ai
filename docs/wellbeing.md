@@ -1,6 +1,6 @@
 # Wellbeing Module — Assessment Catalog
 
-**Catalog** [modules/wellbeing/catalog.json](../modules/wellbeing/catalog.json), version 2.0.0
+**Catalog** [backend/modules/wellbeing/catalog.json](../backend/modules/wellbeing/catalog.json), version 2.0.0
 
 The catalog defines **29 response items** in `items` and **15 resulting indicators** in `indicators`. The seven entries in `xgboost_features` are an ordered subset of those results. They do not add questions or scores.
 
@@ -160,7 +160,7 @@ A missing, invalid or incompatible model also returns null. No substitute
 prediction is generated. Guidance for item 9 is independent of inference.
 Neither the prediction nor its explanation is stored or returned by history.
 
-The [local adapter](../modules/wellbeing/inference.py) reads only the seven
+The [local adapter](../backend/modules/wellbeing/inference.py) reads only the seven
 ordered indicators above, verifies the SHA-256 before loading the same UBJ
 bytes, and checks feature names, binary logistic objective and classes.
 The receipt can contain a prediction with the following fields.
@@ -183,9 +183,9 @@ percentages, diagnoses or causal effects. Gemini cannot change these results.
 See [the audit](ml-audit.md) for hashes, provenance and limitations.
 Keep `WELLBEING_ML_ENABLED=false` for normal operation until authorization
 and training provenance are verified. In an approved synthetic test environment,
-use Python 3.12 and the bundled `modules/wellbeing/artifacts/xgboost_risk.ubj`.
+use Python 3.12 and the bundled `backend/modules/wellbeing/artifacts/xgboost_risk.ubj`.
 The adapter verifies the SHA-256 recorded in the audit before loading the model.
-To reproduce the Windows x64 verification from the repository root in PowerShell,
+To reproduce the Windows x64 verification from `backend/` in PowerShell,
 use a clean environment with the resolved dependency versions.
 
 ```powershell
@@ -245,7 +245,7 @@ keeps the entire report local. No request is made to recover missing SHAP data.
 
 ### Context and output contract
 
-The [report adapter](../modules/wellbeing/reports.py) separates a fixed system
+The [report adapter](../backend/modules/wellbeing/reports.py) separates a fixed system
 instruction from JSON context. It sends only the 15 server-generated indicators,
 their catalog bounds, the existing prediction, available SHAP factors and a
 closed set of study actions. It excludes IDs, tokens, history, individual

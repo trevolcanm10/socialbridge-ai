@@ -12,14 +12,14 @@ Los dos archivos locales coinciden con los identificadores de blob Git de la tab
 
 | Ruta local | SHA-256 |
 |---|---|
-| `modules/wellbeing/artifacts/xgboost_risk.ubj` | `8ddc45656c07823b30cf183e770373f18e4c1450322383549c12d77a2a3f02c1` |
-| `modules/planner/artifacts/modelo_carga_academica.joblib` | `062d6d24f487d1d9cf8981acdf35c40ba4c61b83cf34675ac8d6140d0ccc9c14` |
+| `backend/modules/wellbeing/artifacts/xgboost_risk.ubj` | `8ddc45656c07823b30cf183e770373f18e4c1450322383549c12d77a2a3f02c1` |
+| `backend/modules/planner/artifacts/modelo_carga_academica.joblib` | `062d6d24f487d1d9cf8981acdf35c40ba4c61b83cf34675ac8d6140d0ccc9c14` |
 
 **Alcance de la publicación.** El responsable del repositorio declara haber entrenado ambos modelos y autoriza conservarlos versionados en SocialBridge AI. Se versionan sin modificaciones el UBJ de Wellbeing y el Joblib de Planner, con los mismos identificadores de blob que la revisión fijada; ambos llegan con una clonación limpia. El código del predictor externo queda fuera. La autoría declarada no acredita una licencia general de redistribución, titularidad de los datos de entrenamiento ni autorización de uso en producción. La inferencia experimental de Wellbeing se limita al modo demo y permanece desactivada por defecto.
 
-**Entorno verificado.** Windows, Python 3.12.3 y [dependencias opcionales](../requirements-ml.txt) con las cinco versiones de Wellbeing de la tabla de entorno. Las importaciones y `pip check` pasaron. La carga local confirmó siete nombres en orden, objetivo binario logístico y clases 0 y 1. El significado de la clase 0 proviene del predictor anterior. Falta corroborarlo con la documentación del entrenamiento.
+**Entorno verificado.** Windows, Python 3.12.3 y [dependencias opcionales](../backend/requirements-ml.txt) con las cinco versiones de Wellbeing de la tabla de entorno. Las importaciones y `pip check` pasaron. La carga local confirmó siete nombres en orden, objetivo binario logístico y clases 0 y 1. El significado de la clase 0 proviene del predictor anterior. Falta corroborarlo con la documentación del entrenamiento.
 
-**Paridad.** La [prueba](../tests/test_wellbeing_ml.py) utilizó el mismo UBJ para ambos adaptadores. Se verificaron dos archivos de la revisión fijada antes de ejecutarlos desde una carpeta temporal.
+**Paridad.** La [prueba](../backend/tests/test_wellbeing_ml.py) utilizó el mismo UBJ para ambos adaptadores. Se verificaron dos archivos de la revisión fijada antes de ejecutarlos desde una carpeta temporal.
 
 | Archivo bajo `services/prediction-ml/` | Blob Git |
 |---|---|
@@ -32,7 +32,7 @@ La comparación no valida métricas predictivas, calibración, equidad, poblaci�
 
 ### Integración local de Planner
 
-El [adaptador](../modules/planner/workload.py) comprobó el SHA-256 del Joblib versionado antes de deserializar esos mismos bytes. Se verificaron las diez columnas en orden y las clases internas ALTA, BAJA y MODERADA. El entorno compartido usa scikit-learn 1.8.0 y Joblib 1.5.3. Wellbeing conservó la paridad de probabilidad, nivel y SHAP en los 32 casos sintéticos con ese entorno. Las versiones externas de la tabla inferior son referencias históricas.
+El [adaptador](../backend/modules/planner/workload.py) comprobó el SHA-256 del Joblib versionado antes de deserializar esos mismos bytes. Se verificaron las diez columnas en orden y las clases internas ALTA, BAJA y MODERADA. El entorno compartido usa scikit-learn 1.8.0 y Joblib 1.5.3. Wellbeing conservó la paridad de probabilidad, nivel y SHAP en los 32 casos sintéticos con ese entorno. Las versiones externas de la tabla inferior son referencias históricas.
 
 La [API de Planner](planner.md) sigue la ventana del calendario original en hora de Lima, conserva las duraciones desconocidas y separa la regla local por horas de las probabilidades del modelo. El archivo Joblib está versionado en Git y su SHA-256 se verifica antes de deserializarlo.
 
@@ -53,7 +53,7 @@ Los dos blobs coinciden con los de la [revisión del 17 de noviembre](https://gi
 
 **Procedencia.** En la [revisión anterior](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/tree/88fdc14e5a8760a662010ed83b64dff6580dcd84/services/prediction-ml/src/infrastructure/models) figura `xgboost_weighted_model.pkl` junto a otros cuatro modelos. El [README del servicio](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/README.md#L129-L141) describe una conversión a UBJ y una coincidencia de probabilidades dentro de 1e-7 en un ejemplo. No acredita por sí sola la cadena de conversión completa. Faltan el conjunto original, su licencia, la definición reproducible de la etiqueta, el preprocesamiento y la partición evaluada. **El origen de los datos de entrenamiento sigue sin verificarse.**
 
-**Contrato.** Se comparó el [catálogo local 2.0.0](../modules/wellbeing/catalog.json) con el [adaptador](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/src/infrastructure/xgboost_predictor.py#L10-L55) y el [validador](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/src/presentation/validation.py). Las siete columnas del DataFrame y su orden coinciden con `ordered_features`.
+**Contrato.** Se comparó el [catálogo local 2.0.0](../backend/modules/wellbeing/catalog.json) con el [adaptador](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/src/infrastructure/xgboost_predictor.py#L10-L55) y el [validador](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/src/presentation/validation.py). Las siete columnas del DataFrame y su orden coinciden con `ordered_features`.
 
 | Posición | Columna de modelo | Campo HTTP externo | Rango inclusivo |
 |---:|---|---|---|
@@ -115,10 +115,10 @@ El comparador usa cortes de 5 y 10 actividades. La F1 mide la reproducción de e
 | XGBoost / SHAP | 3.3.0 / 0.50.0 | Sin requisito directo |
 | joblib | Sin versión directa fijada | 1.5.3 |
 
-Fuentes de Python: [predicción](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/README.md#L1-L4) y [entrenamiento de agenda](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/academic-agenda/ml/README.md#L11-L31). Son versiones declaradas de los servicios. La versión de entrenamiento original del UBJ sigue pendiente. SocialBridge admite Python 3.11+ y su [entorno base](../requirements.txt) no fija bibliotecas ML.
+Fuentes de Python: [predicción](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/prediction-ml/README.md#L1-L4) y [entrenamiento de agenda](https://github.com/trevolcanm10/g7-riesgo-ansiedad-social/blob/606088015ecd358081e7b415226740ee0d941498/services/academic-agenda/ml/README.md#L11-L31). Son versiones declaradas de los servicios. La versión de entrenamiento original del UBJ sigue pendiente. SocialBridge admite Python 3.11+ y su [entorno base](../backend/requirements.txt) no fija bibliotecas ML.
 
 1. **Autorización y trazabilidad.** Exigir permisos, manifiesto y evidencia vinculada a cada archivo. Revisar cualquier cambio de hash. Mantener versionados solo los dos binarios autorizados; no incorporar otros binarios ni habilitar su carga sin aprobación.
-2. **Compatibilidad.** Mantener las [versiones compartidas verificadas](../requirements-ml.txt) y repetir las pruebas de ambos modelos ante cambios del entorno.
+2. **Compatibilidad.** Mantener las [versiones compartidas verificadas](../backend/requirements-ml.txt) y repetir las pruebas de ambos modelos ante cambios del entorno.
 3. **Carga segura.** Joblib utiliza pickle y puede ejecutar código al cargar. Exigir origen confiable y verificar la huella antes de deserializar. Para UBJ usar el cargador nativo de XGBoost solo con archivos autorizados y verificables. Consultar [persistencia de scikit-learn](https://scikit-learn.org/stable/model_persistence.html) y [formatos de XGBoost](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html).
-4. **Adaptación local.** El [adaptador opcional de Wellbeing](../modules/wellbeing/inference.py) usa el orden auditado y devuelve el contrato descrito en [Wellbeing](wellbeing.md). Mantener Gemini independiente y sin transferencias de datos por defecto. [Planner](planner.md) calcula la carga semanal por usuario exclusivamente con datos de agenda.
+4. **Adaptación local.** El [adaptador opcional de Wellbeing](../backend/modules/wellbeing/inference.py) usa el orden auditado y devuelve el contrato descrito en [Wellbeing](wellbeing.md). Mantener Gemini independiente y sin transferencias de datos por defecto. [Planner](planner.md) calcula la carga semanal por usuario exclusivamente con datos de agenda.
 5. **Aceptación.** Solicitar casos sintéticos de referencia con resultados esperados del productor. Verificar nombres, orden, clases, límites, probabilidades y paridad de explicación. Para Planner validar agregación y aislamiento entre usuarios. Ante ausencia o fallo, conservar el cálculo local de [indicadores](wellbeing.md) y la agenda sin predicciones simuladas ni decisiones clínicas o institucionales. Inclusion sigue independiente según el [alcance](scope.md).

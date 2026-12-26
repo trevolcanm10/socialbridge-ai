@@ -37,15 +37,15 @@ Definir límites claros para el desarrollo de SocialBridge AI en AccessHack 2026
 - SQLite como base de datos principal (desarrollo, pruebas y **despliegue persistente**).
 - SQLAlchemy ORM definiendo modelos por módulo.
 - Alembic para versionado de migraciones.
-- **Versionado de `alembic.ini`** y todos los archivos de migración (`versions/`) — committeados al repositorio.
+- **Versionado de `backend/alembic.ini`** y todos los archivos de migración (`versions/`) — committeados al repositorio.
 - Ignorar `*.wal` y `*.shm` (archivos generados automáticamente por SQLite en runtime) en `.gitignore`.
-- `.env.example` **conservado** en el repositorio (para onboarding), pero **nunca** contiene valores reales.
+- `backend/.env.example` **conservado** en el repositorio (para onboarding), pero **nunca** contiene valores reales.
 
-### Frontend Mobile First
-- Interfaz accesible (WCAG 2.2 AA objetivo) en Flutter Web y Android.
-- Prioridad: diseño Mobile First — la experiencia en dispositivos móviles debe ser funcional y accesible antes que en escritorio.
+### Frontend Flutter Web
+- Interfaz accesible (WCAG 2.2 AA objetivo) en Flutter Web.
+- Prioridad: diseño Mobile First — la experiencia en viewports móviles debe ser funcional y accesible antes que en escritorio.
 - Navegación por teclado, contraste ≥ 4.5:1, etiquetas semánticas.
-- Mismo conjunto de funcionalidades que el backend modular, adaptado a formato móvil.
+- Mismo conjunto de funcionalidades que el backend modular, adaptado a viewports móviles.
 
 ### Contenedor y despliegue
 - **Dockerfile** multi-stage para build ligero (stages: builder + runtime).
@@ -110,9 +110,9 @@ Definir límites claros para el desarrollo de SocialBridge AI en AccessHack 2026
 | **Accesibilidad** | Objetivo WCAG 2.2 AA en todos los componentes web y Flutter Web. |
 | **Permiso para código de referencia** | Cualquier toma de código del repo `trevolcanm10/g7-riesgo-ansiedad-social` (rama `prueba/integracion-apim`) requiere **permiso explícito** del titular. Sin copiar sin autorización. |
 | **Sin diagnóstico médico** | Visible en UI y en documentación. |
-| **Sin secretos en repo** | `.env` gitignorado; `.env.example` versionado solo con nombres de variables. |
+| **Sin secretos en repo** | `backend/.env` gitignorado; `backend/.env.example` versionado solo con nombres de variables. |
 | **Modularidad monólito** | Las 4 carpetas de módulo (`identity/`, `wellbeing/`, `planner/`, `inclusion/`) viven bajo un mismo repo FastAPI; no hay separación de repos por módulo. |
-| **Versionado Alembic** | `alembic.ini` y migraciones versionadas; no se regenera `alembic.ini` en cada setup sin razón. |
+| **Versionado Alembic** | `backend/alembic.ini` y migraciones versionadas; no se regenera `alembic.ini` en cada setup sin razón. |
 | **SQLite WAL/SHM** | Ignorados en `.gitignore`; no commiteados. |
 
 ---

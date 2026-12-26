@@ -1,9 +1,9 @@
 # Identity API
 
 Use synthetic accounts only. Run the backend setup from the root README.
-Set JWT_SECRET in the local ignored .env file or process environment.
+Set JWT_SECRET in the ignored `backend/.env` file or process environment.
 Generate a unique random value locally. Never share it or put it in source control.
-For a temporary PowerShell session, run this before starting Uvicorn:
+For a temporary PowerShell session, run these commands from `backend/` before starting Uvicorn:
 
 ~~~powershell
 $env:JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))"

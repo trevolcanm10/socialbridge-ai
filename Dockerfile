@@ -22,15 +22,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -u 10001 -s /usr/sbin/nologin app \
     && install -d -m 0700 -o app -g app /data
-COPY requirements.txt requirements-ml.txt constraints-linux-py312.txt ./
+COPY backend/requirements.txt backend/requirements-ml.txt backend/constraints-linux-py312.txt ./
 RUN pip install --no-cache-dir --only-binary=:all: -c constraints-linux-py312.txt -r requirements.txt -r requirements-ml.txt \
     && pip check
-COPY api api/
-COPY core core/
-COPY modules modules/
+COPY backend/api api/
+COPY backend/core core/
+COPY backend/modules modules/
 RUN python -c "from modules.planner import workload as p; from modules.wellbeing import inference as w; import hashlib; w.verified_bytes(w.MODEL_PATH); assert hashlib.sha256(p.MODEL_PATH.read_bytes()).hexdigest() == p.SHA256"
-COPY migrations migrations/
-COPY main.py alembic.ini ./
+COPY backend/migrations migrations/
+COPY backend/main.py backend/alembic.ini ./
 COPY --from=web /src/build/web public/
 USER 10001:10001
 VOLUME ["/data"]

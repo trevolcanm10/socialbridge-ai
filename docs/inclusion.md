@@ -1,6 +1,6 @@
 # Inclusion Module — Catalog Contract
 
-**Archivo:** `modules/inclusion/catalog.json`
+**Archivo:** `backend/modules/inclusion/catalog.json`
 
 **Propósito:** Catálogo estructurado de barreras académicas y alternativas de ajuste razonable. Diseñado para su consumo por el módulo Inclusion y por herramientas frontend (Flutter Web) sin dependencia de lógica backend en tiempo de ejecución.
 
@@ -52,7 +52,7 @@ El catálogo está organizado en seis categorías temáticas, cada una con tres 
 
 - El archivo `catalog.json` es la fuente de verdad. Si la interfaz difiere del catálogo, hay que actualizarla.
 - No se eliminan barreras existentes sin versionamiento. Se añaden nuevas categorías o alternativas mediante parches al JSON.
-- El archivo reside en `modules/inclusion/catalog.json` y es versionado junto con el resto del módulo Inclusion.
+- El archivo reside en `backend/modules/inclusion/catalog.json` y es versionado junto con el resto del módulo Inclusion.
 
 ---
 
@@ -107,4 +107,4 @@ Las respuestas contienen `detail` en inglés y omiten el contenido enviado. Un t
 
 ### Verificación
 
-Desde la raíz, ejecutar `python -m alembic upgrade head`, `python -m alembic check` y `python -m pytest`. El catálogo se valida al importar el módulo. Los cambios de contenido requieren reiniciar el servidor.
+Desde `backend/`, ejecutar `python -m alembic upgrade head`, `python -m alembic check` y `python -m pytest`. El catálogo se valida al importar el módulo. Los cambios de contenido requieren reiniciar el servidor.

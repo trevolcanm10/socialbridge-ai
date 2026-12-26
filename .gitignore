@@ -54,7 +54,7 @@ credentials.json
 # .env.example is deliberately kept in the repo for onboarding; do NOT add it to this file.
 
 # Only the audited Wellbeing model ships with this project.
-modules/wellbeing/artifacts/*.ubj
-!modules/wellbeing/artifacts/xgboost_risk.ubj
-modules/planner/artifacts/*.joblib
-!modules/planner/artifacts/modelo_carga_academica.joblib
+backend/modules/wellbeing/artifacts/*.ubj
+!backend/modules/wellbeing/artifacts/xgboost_risk.ubj
+backend/modules/planner/artifacts/*.joblib
+!backend/modules/planner/artifacts/modelo_carga_academica.joblib

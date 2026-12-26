@@ -40,16 +40,16 @@ Inter variable is bundled for body and interface text. DM Serif Display
 Regular is bundled for page headings. Both come from Google Fonts
 ([Inter](https://github.com/google/fonts/tree/main/ofl/inter),
 [DM Serif Display](https://github.com/google/fonts/tree/main/ofl/dmserifdisplay)).
-The corresponding OFL licenses are in frontend/fonts.
+The corresponding OFL licenses are in `frontend/fonts`.
 
 Material 3 cards use 24 dp corners, 22 dp padding and no elevation.
-Each feature owns its screen under lib/features. Shared preview cards
-and scrollable pages live in lib/core/preview.dart. The content column
-is capped at 800 dp. The theme is light only.
+Each feature owns its screen under `frontend/lib/features`. Shared
+navigation, network and theme code lives under `frontend/lib/core`.
+The content column is capped at 800 dp. The theme is light only.
 
 ## Navigation and accessibility
 
-The go_router shell in lib/core/navigation/app_router.dart uses NavigationBar
+The go_router shell in `frontend/lib/core/navigation/app_router.dart` uses NavigationBar
 through 600 logical pixels and a scrollable NavigationRail above 600.
 Routes are / (Today), /wellbeing, /planner and /inclusion.
 Both layouts use labeled Material controls and preserve the selected route.

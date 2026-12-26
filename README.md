@@ -36,20 +36,20 @@
 Run from the repository root with Linux containers (AMD64). The build uses
 Flutter 3.41.7 with its pub lockfile and a digest-pinned Python 3.12 slim image.
 The runtime installs CPU XGBoost and the shared Planner and Wellbeing dependencies
-using [Linux constraints](constraints-linux-py312.txt). It contains both model
+using [Linux constraints](backend/constraints-linux-py312.txt). It contains both model
 files. Use only the authorized artifacts in the [ML audit](docs/ml-audit.md).
 The UBJ and the Planner joblib are versioned in this repository and arrive
 with a clean clone. Missing or mismatched artifacts fail the build. Do not
 publish this local image.
 
-Keep a private root `.env` with a random `JWT_SECRET` of at least 32 bytes.
-For a fresh installation use the keys from [.env.example](.env.example).
+Keep a private `backend/.env` with a random `JWT_SECRET` of at least 32 bytes.
+For a fresh installation use the keys from [backend/.env.example](backend/.env.example).
 Never pass secrets as build arguments. PowerShell or a POSIX shell:
 
 ```sh
 docker build --platform linux/amd64 -t socialbridge:local .
 docker volume create socialbridge-data
-docker run -d --name socialbridge -p 127.0.0.1:8000:8000 --env-file .env -e DATABASE_URL=sqlite:////data/socialbridge.db -e GEMINI_ENABLED=false -v socialbridge-data:/data socialbridge:local
+docker run -d --name socialbridge -p 127.0.0.1:8000:8000 --env-file backend/.env -e DATABASE_URL=sqlite:////data/socialbridge.db -e GEMINI_ENABLED=false -v socialbridge-data:/data socialbridge:local
 docker inspect --format '{{.State.Health.Status}}' socialbridge
 docker logs socialbridge
 ```
@@ -75,9 +75,9 @@ volume to keep SQLite across container replacements. The explicit database
 URL overrides any local relative path in `.env`. Back up the volume before
 upgrading. A host bind mount must be writable by UID 10001.
 
-## Flutter frontend
+## Flutter Web frontend
 
-See [Android and Web setup](frontend/README.md) for development and verification.
+See [Flutter Web setup](frontend/README.md) for development and verification.
 
 ## Identity
 
@@ -92,9 +92,10 @@ $env:JWT_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))"
 
 ## Backend setup
 
-Run from the repository root with Python 3.11+ in PowerShell.
+Run from `backend/` with Python 3.11+ in PowerShell.
 
 ~~~powershell
+cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
@@ -111,12 +112,13 @@ and [Wellbeing](docs/wellbeing.md).
 In another terminal, run `Invoke-RestMethod http://127.0.0.1:8000/api/v1/health`.
 The liveness endpoint returns HTTP 200 with `{"status":"ok"}` independently of database availability.
 
-Set `DATABASE_URL` in the environment or in the local .env file.
-Environment variables take precedence. The default is `sqlite:///./socialbridge.db`.
+Set `DATABASE_URL` in the environment or in the local `backend/.env` file.
+Environment variables take precedence. The default is `sqlite:///./socialbridge.db`,
+resolved relative to `backend/` when commands run from that directory.
 Tests use a temporary SQLite file.
 
 The baseline contains no domain tables. When adding models, import them in
-`migrations/env.py` so Alembic sees their metadata. Generate and review each revision
+`backend/migrations/env.py` so Alembic sees their metadata. Generate and review each revision
 before applying it. Keep `alembic.ini` and `migrations/` under version control.
 
 ~~~powershell

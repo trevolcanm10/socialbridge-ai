@@ -9,7 +9,7 @@ import 'package:socialbridge_ai/features/wellbeing/result.model.dart';
 
 void main() {
   final catalog = jsonDecode(
-    File('../modules/wellbeing/catalog.json').readAsStringSync(),
+    File('../backend/modules/wellbeing/catalog.json').readAsStringSync(),
   );
   final questions = (catalog['items'] as List).map((e) => Question(e)).toList();
 
