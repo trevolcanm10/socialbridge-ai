@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class APIClient {
@@ -14,7 +13,7 @@ class APIClient {
            baseUrl ??
            const String.fromEnvironment(
              'API_BASE_URL',
-             defaultValue: kIsWeb ? '' : 'http://10.0.2.2:8000',
+             defaultValue: '',
            );
 
   final http.Client _client;

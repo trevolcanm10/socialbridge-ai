@@ -113,8 +113,9 @@ In another terminal, run `Invoke-RestMethod http://127.0.0.1:8000/api/v1/health`
 The liveness endpoint returns HTTP 200 with `{"status":"ok"}` independently of database availability.
 
 Set `DATABASE_URL` in the environment or in the local `backend/.env` file.
-Environment variables take precedence. The default is `sqlite:///./socialbridge.db`,
-resolved relative to `backend/` when commands run from that directory.
+Environment variables take precedence. Relative SQLite paths such as the default
+`sqlite:///./socialbridge.db` resolve against `backend/` regardless of the working
+directory. Absolute, in-memory and non-SQLite URLs are preserved.
 Tests use a temporary SQLite file.
 
 The baseline contains no domain tables. When adding models, import them in
